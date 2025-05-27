@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile | Fitness Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1e1e2f;
+      color: #eee;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4caf50;
+    }
+
+    .profile-name {
+      font-size: 28px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .gender-sign {
+      margin-left: 10px;
+      font-size: 24px;
+      vertical-align: middle;
+      color: #4caf50;
+    }
+
+    .profile-details {
+      margin-top: 5px;
+      font-size: 16px;
+      color: #aaa;
+    }
+
+    .edit-profile-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 20px;
+      border: 1.5px solid #4caf50;
+      color: #4caf50;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .edit-profile-btn:hover {
+      background: #4caf50;
+      color: #fff;
+    }
+
+    .dashboard {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .stat .number {
+      font-size: 32px;
+      font-weight: 700;
+      color: #4caf50;
+    }
+
+    .stat .label {
+      font-size: 14px;
+      color: #bbb;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 150px;
+      border-bottom: 2px solid #4caf50;
+      padding-bottom: 5px;
+      margin: 0 auto;
+      max-width: 700px;
+      overflow-x: auto;
+    }
+
+    .bar {
+      background: #4caf50;
+      width: 16px;
+      border-radius: 4px 4px 0 0;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .bar:hover {
+      background: #76c776;
+    }
+
+    .bar:hover::after {
+      content: attr(title);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #4caf50;
+      padding: 4px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 10px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .week-workouts {
+      margin-top: 40px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .week-workouts h3 {
+      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: 22px;
+      color: #4caf50;
+    }
+
+    .workout-item {
+      background: #2b2b3d;
+      padding: 14px 20px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+    }
+
+    .workout-item h4 {
+      margin: 0 0 5px 0;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .workout-item p {
+      margin: 0;
+      font-size: 13px;
+      color: #aaa;
+    }
+     .backTobtn{
+    display: flex;
+     justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+      }
+   .back-button {
+    display: inline-block;
+     margin-bottom: 20px;
+     padding: 10px 16px;
+    background-color: #ff453a;
+    color: white;
+   border-radius: 8px;
+   text-decoration: none;
+   font-weight: 500;
+   box-shadow: 0 4px 12px rgba(255, 69, 58, 0.4);
+   transition: background-color 0.3s ease, transform 0.2s ease;
+            }
+    
+  .back-button:hover {
+    background-color: #ff5e57;
+    transform: translateY(-2px);
+            }
+    
+  </style>
+</head>
+<body>
+
+<div class="profile-header">
+  <div class="container">
+    <h1>User Metrics</h1>
+    <div class="backTobtn"><a href="{% url 'dash_board' %}" class="back-button">← Back to Profile</a>
+  </div>
+  <img src="https://i.pravatar.cc/150?img=3" alt="Profile Picture" class="profile-pic" />
+
+  <div class="profile-name">
+    {{ request.user.name}}
+    {% if user_profile.gender == 'M' %}
+      <span class="gender-sign">&#9794;</span>
+    {% elif user_profile.gender == 'F' %}
+      <span class="gender-sign">&#9792;</span>
+    {% endif %}
+  </div>
+  <div class="profile-details">
+    Age: {{ user_profile.age }} &nbsp;&bull;&nbsp; Nationality: {{ user_profile.nationality }}
+  </div>
+  <a href="{% url 'edit_profile' %}" class="edit-profile-btn">Edit Profile</a>
+   <a href="{% url 'user_metrics' %}" class="edit-profile-btn">Metrics</a>
+</div>
+
+<div class="dashboard">
+  <div class="stats">
+    <div class="stat">
+      <div class="number">{{ workout_days }}</div>
+      <div class="label">Days Worked Out This Month</div>
+    </div>
+    <div class="stat">
+      <div class="number">{{ total_time }}</div>
+      <div class="label">Total Time This Month</div>
+    </div>
+  </div>
+
+  <div class="bar-chart" title="Monthly workout duration (minutes)">
+    {% for height in workout_data %}
+      <div class="bar" style="height:{{ height }}px" title="{{ height|divisibleby:5 }} min"></div>
+    {% endfor %}
+  </div>
+
+  <div class="bar-labels">
+    <span>{{ workout_labels.0 }}</span>
+    <span>{{ workout_labels.7 }}</span>
+    <span>{{ workout_labels.14 }}</span>
+    <span>{{ workout_labels.21 }}</span>
+    <span>{{ workout_labels.28 }}</span>
+    <span>{{ workout_labels.30 }}</span>
+  </div>
+
+  <div class="week-workouts">
+    <h3>This Week's Workouts</h3>
+    {% if recent_workouts %}
+      {% for workout in recent_workouts %}
+        <div class="workout-item">
+          <h4>{{ workout.name }}</h4>
+          <p>{{ workout.created_at|date:"M d, Y H:i" }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>You have no workouts logged this week.</p>
+    {% endif %}
+  </div>
+</div>
+
+</body>
+</html>

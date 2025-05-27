@@ -104,7 +104,7 @@
     <h1 class="entry">IronTrack 🏋️</h1>
 
     <div class="greeting entry">
-        <p>Welcome, {{ user.username }}!</p> <!-- Display logged-in user's name -->
+        <p>Welcome, {{ user.username }}!</p> 
     </div>
 
     <div class="button-container">
@@ -112,7 +112,7 @@
             <button class="dashboard-button entry">Start Workout</button>
         </a>
 
-        <a href="#">
+        <a href="{%url 'profile' %}">
             <button class="dashboard-button entry">Profile</button>
         </a>
 

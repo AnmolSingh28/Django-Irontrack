@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Profile</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icon-css/css/flag-icon.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/country-select-js@2.0.1/build/css/countrySelect.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/country-select-js@2.0.1/build/js/countrySelect.min.js"></script>
+  <style>
+    select option {
+      background-color: white;
+      color: black;
+    }
+    body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f7f8fa;
+  margin: 0;
+  padding: 0;
+}
+
+.form-container {
+  width: 400px;
+  margin: 60px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+}
+
+form input::placeholder {
+  color: #888;
+  font-style: italic;
+}
+
+button[type="submit"] {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #3f8efc;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #256ce1;
+}
+
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Edit Profile</h2>
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      
+      <label for="profile_picture">Profile Picture</label>
+      <input type="file" name="profile_picture" id="profile_picture">
+      
+      <label for="first_name">First Name:</label>
+      <input type="text" name="first_name" id="first_name" placeholder="Current: {{ user_profile.first_name }}">
+      
+      <label for="last_name">Last Name:</label>
+      <input type="text" name="last_name" id="last_name" placeholder="Current: {{ user_profile.last_name }}">
+
+      <label for="age">Age</label>
+      <input type="number" name="age" id="age" placeholder="Current: {{ user_profile.age }}">
+
+      <label for="height">Height (in cm)</label>
+      <input type="number" name="height" id="height" placeholder="Current: {{ user_profile.height }} cm">
+
+      <label for="weight">Weight (in kg)</label>
+      <input type="number" name="weight" id="weight" placeholder="Current: {{ user_profile.weight }} kg">
+
+      <label for="nationality">Nationality</label>
+      <input type="text" name="nationality" id="nationality" placeholder="Current: {{ user_profile.nationality }}">
+
+      <label for="gender">Gender</label>
+      <select name="gender" id="gender">
+        <option disabled selected>Current: {{ user_profile.gender }}</option>
+        <option value="M">Male</option>
+        <option value="F">Female</option>
+        <option value="O">Other</option>
+      </select>
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </div>
+</body>
+<script>
+  $(document).ready(function() {
+    $("#nationality").countrySelect({
+      preferredCountries: ['in', 'us', 'gb'],
+      defaultCountry: "{{ user_profile.nationality|lower }}"
+    });
+  });
+</script>
+</html>

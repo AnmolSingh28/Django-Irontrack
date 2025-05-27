@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Metrics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e1e2f;
+      color: #f0f0f0;
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #4caf50;
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile-header img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #4caf50;
+      margin-bottom: 10px;
+    }
+
+    .metrics-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .metric {
+      background-color: #2b2b3d;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .metric-icon {
+      font-size: 24px;
+    }
+
+    .metric-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric label {
+      font-size: 15px;
+      font-weight: bold;
+      color: #81c784;
+    }
+
+    .metric .value {
+      font-size: 18px;
+      margin-top: 5px;
+    }
+    .backTobtn{
+    display: flex;
+     justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+      }
+   .back-button {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 16px;
+    background-color: #ff453a;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(255, 69, 58, 0.4);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+    
+    .back-button:hover {
+    background-color: #ff5e57;
+    transform: translateY(-2px);
+    }
+      
+  </style>
+
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>User Metrics</h1>
+    <div class="backTobtn"><a href="{% url 'profile' %}" class="back-button">← Back to Profile</a>
+  </div>
+  <div class="profile-header">
+  <img
+  src="{% if user_profile.profile_picture %}{{ user_profile.profile_picture.url }}{% else %}https://i.pravatar.cc/150?img=3{% endif %}"
+  alt="Profile Picture"
+  class="profile-pic"
+/>
+
+    <h1>{{ user_profile.first_name }}{{user_profile.last_name}} </h1>
+  </div>
+
+  <div class="metrics-container">
+    <div class="metric">
+      <i class="fas fa-birthday-cake metric-icon"></i>
+      <div class="metric-text">
+        <label>Age</label>
+        <div class="value">{{ user_profile.age }}</div>
+      </div>
+    </div>
+
+    <div class="metric">
+      {% if user_profile.nationality == "Indian" %}
+        <img class="metric-icon" src="https://flagcdn.com/w40/in.png" alt="India Flag" />
+      {% elif user_profile.nationality == "Colombian" %}
+        <img class="metric-icon" src="https://flagcdn.com/w40/co.png" alt="Colombia Flag" />
+      {% else %}
+        <i class="fas fa-flag metric-icon"></i>
+      {% endif %}
+      <div class="metric-text">
+        <label>Nationality</label>
+        <div class="value">{{ user_profile.nationality }}</div>
+      </div>
+    </div>
+
+    <div class="metric">
+      <i class="fas fa-ruler-vertical metric-icon"></i>
+      <div class="metric-text">
+        <label>Height</label>
+        <div class="value">{{ height_ft }} ft {{ height_in }} in</div>
+      </div>
+    </div>
+
+    <div class="metric">
+      <i class="fas fa-weight metric-icon"></i>
+      <div class="metric-text">
+        <label>Weight</label>
+        <div class="value">{{ user_profile.weight_kg }} kg</div>
+      </div>
+    </div>
+
+    <div class="metric">
+      <i class="fas fa-dumbbell metric-icon"></i>
+      <div class="metric-text">
+        <label>Favorite Exercise</label>
+        <div class="value">{{ favorite_exercise }}</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

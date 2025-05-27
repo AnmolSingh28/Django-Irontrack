@@ -1,0 +1,50 @@
+<!-- templates/exercise_picker.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise Picker</title>
+    <style>
+        .exercise-card {
+            border: 1px solid #ccc;
+            margin: 10px;
+            padding: 10px;
+            display: inline-block;
+            width: 200px;
+        }
+        img {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Select Exercises</h1>
+    <select id="categorySelect" onchange="fetchExercises()">
+        <option value="Biceps">Biceps</option>
+        <option value="Chest">Chest</option>
+        <option value="Back">Back</option>
+        <option value="Triceps">Triceps</option>
+    </select>
+
+    <div id="exerciseContainer"></div>
+
+    <script>
+        async function fetchExercises() {
+            const category = document.getElementById('categorySelect').value;
+            const response = await fetch(`/api/exercises/${category}/`);
+            const data = await response.json();
+            const container = document.getElementById('exerciseContainer');
+            container.innerHTML = '';
+            data.forEach(ex => {
+                container.innerHTML += `
+                    <div class="exercise-card">
+                        <img src="${ex.image_url}" alt="${ex.name}" />
+                        <h3>${ex.name}</h3>
+                        <p>Equipment: ${ex.equipment}</p>
+                        <p>Difficulty: ${ex.difficulty}</p>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>

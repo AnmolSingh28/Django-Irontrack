@@ -1,0 +1,190 @@
+{% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Exercise</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Roboto Mono', monospace;
+      background: linear-gradient(to bottom, #1a1a1a, #111);
+      color: #eee;
+    }
+
+    h1 {
+      text-align: center;
+      color: #cc3c3c;
+      margin-top: 30px;
+    }
+
+    .category {
+      padding: 40px 30px;
+    }
+
+    .category h2 {
+      color: #cc3c3c;
+      font-size: 24px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 5px;
+    }
+
+    .exercises-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .exercises-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .exercises-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exercise-tile {
+      background-color: #222;
+      border: 1px solid #333;
+      border-radius: 12px;
+      overflow:visible;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      height: 380px; /* Increased height */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .exercise-tile:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 10px rgba(204, 60, 60, 0.4);
+    }
+
+   .exercise-img {
+  width: 100%;       /* Ensures image fills container */
+  height: 200px;     /* Fixed height for consistency */
+  object-fit: cover; /* Prevents image distortion */
+  display: block;    /* Removes inline spacing */
+  background: #eee;  /* Fallback color if image fails */
+}
+
+    .exercise-info {
+      padding: 10px 15px;
+    }
+
+    .exercise-info h4 {
+      margin: 0;
+      color: #eee;
+      font-size: 16px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .tag {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: #333;
+      color: #ccc;
+    }
+
+    .difficulty-easy {
+      color: #7FFF7F;
+    }
+
+    .difficulty-medium {
+      color: #FFBF00;
+    }
+
+    .difficulty-hard {
+      color: #FF4C4C;
+    }
+
+    /* Animation fade-in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+ </style>
+</head>
+<body>
+
+  <h1>Select an Exercise</h1>
+
+  {% for body_part, exercises in data.items %}
+  <div class="category fade-in">
+    <h2>{{ body_part }}</h2>
+    <div class="exercises-grid">
+      {% for ex in exercises %}
+
+      <div class="exercise-tile" tabindex="0">
+        <img src="{% static ex.img_url %}" 
+             alt="{{ ex.name }}"
+             style="max-width: 100%; height: auto;"
+             onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWVlIi8+PHRleHQgeD0iNTAlIiB5PSI1JSIgZm9udC1zaXplPSIyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzAwMCI+Tm8gSW1hZ2U8L3RleHQ+PC9zdmc+'">
+
+        <div class="exercise-info">
+          <h4>{{ ex.name }}</h4>
+          <div class="tags">
+            <div class="tag">{{ ex.equipment }}</div>
+            <div class="tag {% if ex.difficulty|lower == 'easy' %}difficulty-easy{% elif ex.difficulty|lower == 'medium' %}difficulty-medium{% elif ex.difficulty|lower == 'hard' %}difficulty-hard{% endif %}">
+              {{ ex.difficulty }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Add selection form -->
+        <form method="post" action="{% url 'select_exercise' %}">
+          {% csrf_token %}
+          <input type="hidden" name="name" value="{{ ex.name }}">
+          <input type="hidden" name="img" value="{{ ex.img_url }}">
+          <input type="hidden" name="equipment" value="{{ ex.equipment }}">
+          <input type="hidden" name="difficulty" value="{{ ex.difficulty }}">
+          <button type="submit" class="select-btn">Select</button>
+        </form>
+
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js"></script>
+
+  <script>
+    const controller = new ScrollMagic.Controller();
+
+    document.querySelectorAll('.fade-in').forEach((section) => {
+      new ScrollMagic.Scene({
+        triggerElement: section,
+        triggerHook: 0.8,
+        reverse: true
+      })
+      .on("enter", () => {
+        section.classList.add('visible');
+      })
+      .on("leave", () => {
+        section.classList.remove('visible');
+      })
+      .addTo(controller);
+    });
+  </script>
+</body>
+</html>

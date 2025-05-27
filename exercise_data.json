@@ -1,0 +1,688 @@
+[
+  {
+    "name": "barbell curl",
+    "body_part": "biceps",
+    "target": "biceps brachii",
+    "equipment": "barbell",
+    "difficulty": "beginner",
+    "img_url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Dumbbell_curl.gif/440px-Dumbbell_curl.gif",
+    "instructions": [
+      "Stand up straight while holding a barbell with a shoulder-width grip.",
+      "Curl the barbell up while keeping your elbows stationary.",
+      "Squeeze the biceps at the top.",
+      "Lower the barbell slowly back to starting position."
+    ]
+  },
+  {
+    "name": "dumbbell curl",
+    "body_part": "biceps",
+    "target": "biceps brachii",
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Dumbbell_curl.gif/440px-Dumbbell_curl.gif",
+    "instructions": [
+      "Stand straight with a dumbbell in each hand.",
+      "Curl the weights while keeping your elbows stationary.",
+      "Pause at the top and squeeze your biceps.",
+      "Lower the dumbbells back slowly."
+    ]
+  },
+  {
+    "name": "preacher curl",
+    "body_part": "biceps",
+    "target": "biceps brachii",
+    "equipment": "EZ curl bar or dumbbells, preacher bench",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Preacher_curl.gif/440px-Preacher_curl.gif",
+    "instructions": [
+      "Sit at a preacher bench with arms on the pad.",
+      "Grip the bar or dumbbell and curl upward.",
+      "Pause at the top of the curl.",
+      "Lower the weight back down slowly."
+    ]
+  },
+  {
+    "name": "concentration curl",
+    "body_part": "biceps",
+    "target": "biceps brachii",
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Concentration_curl.gif/440px-Concentration_curl.gif",
+    "instructions": [
+      "Sit on a bench with legs spread.",
+      "Hold a dumbbell with one hand and rest your elbow on your thigh.",
+      "Curl the dumbbell while keeping the upper arm stationary.",
+      "Lower slowly and repeat."
+    ]
+  },
+  {
+    "name": "cable curl",
+    "body_part": "biceps",
+    "target": "biceps brachii",
+    "equipment": "cable machine",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Cable_curl.gif/440px-Cable_curl.gif",
+    "instructions": [
+      "Stand facing a cable machine with a straight bar attached.",
+      "Grip the bar and curl it towards your shoulders.",
+      "Pause and squeeze the biceps.",
+      "Slowly return to the starting position."
+    ]
+  },
+  {
+    "name": "incline dumbbell curl",
+    "body_part": "biceps",
+    "target": "biceps brachii",
+    "equipment": "dumbbells, incline bench",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Incline_dumbbell_curl.gif/440px-Incline_dumbbell_curl.gif",
+    "instructions": [
+      "Sit on an incline bench with dumbbells in each hand.",
+      "Let arms hang down fully extended.",
+      "Curl both dumbbells simultaneously.",
+      "Lower the dumbbells slowly to starting position."
+    ]
+  },
+  {
+    "name": "hammer curl",
+    "body_part": "biceps",
+    "target": "brachialis",
+    "equipment": "dumbbells",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Hammer_curl.gif/440px-Hammer_curl.gif",
+    "instructions": [
+      "Stand straight with dumbbells at your sides.",
+      "Keep palms facing each other.",
+      "Curl both dumbbells up to shoulder height.",
+      "Lower back slowly."
+    ]
+  },
+  {
+    "name": "spider curl",
+    "body_part": "biceps",
+    "target": "biceps brachii",
+    "equipment": "dumbbells or barbell, incline bench",
+    "difficulty": "intermediate",
+    "img_url": "https://wger.de/media/exercise-images/135/Spider-curl-1.png",
+    "instructions": [
+      "Lie face down on an incline bench.",
+      "Hold dumbbells or barbell with arms hanging down.",
+      "Curl the weight upward.",
+      "Lower slowly to start."
+    ]
+  },
+  {
+    "name": "zottman curl",
+    "body_part": "biceps",
+    "target": "biceps brachii and brachialis",
+    "equipment": "dumbbells",
+    "difficulty": "intermediate",
+    "img_url": "https://wger.de/media/exercise-images/136/Zottman-curl-1.png",
+    "instructions": [
+      "Perform a dumbbell curl with palms up.",
+      "At top, rotate wrists so palms face down.",
+      "Lower the weights slowly.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "bayesian curl",
+    "body_part": "biceps",
+    "target": "biceps brachii",
+    "equipment": "cable machine",
+    "difficulty": "intermediate",
+    "img_url": "https://wger.de/media/exercise-images/137/Cable-curl-1.png",
+    "instructions": [
+      "Stand with cable machine set at low pulley.",
+      "Grip handle and curl towards shoulder.",
+      "Keep elbows fixed.",
+      "Lower slowly."
+    ]
+  },
+  {
+    "name": "drag curl",
+    "body_part": "biceps",
+    "target": "biceps brachii",
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "img_url": "https://wger.de/media/exercise-images/138/Drag-curl-1.png",
+    "instructions": [
+      "Hold a barbell with a shoulder-width grip.",
+      "Drag the barbell up along your torso.",
+      "Keep elbows behind the bar.",
+      "Lower slowly to starting position."
+    ]
+  },
+  {
+    "name": "machine bicep curl",
+    "body_part": "biceps",
+    "target": "biceps brachii",
+    "equipment": "bicep curl machine",
+    "difficulty": "beginner",
+    "img_url": "https://wger.de/media/exercise-images/139/Machine-bicep-curl-1.png",
+    "instructions": [
+      "Sit at the machine with arms on pads.",
+      "Grip handles and curl weight up.",
+      "Pause at the top.",
+      "Lower slowly."
+    ]
+  },
+  {
+    "name": "triceps pushdown",
+    "body_part": "triceps",
+    "target": "triceps brachii",
+    "equipment": "cable machine with rope or bar attachment",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Triceps_pushdown.gif/440px-Triceps_pushdown.gif",
+    "instructions": [
+      "Stand facing cable machine.",
+      "Grip rope or bar.",
+      "Push down until arms fully extended.",
+      "Slowly return to start."
+    ]
+  },
+  {
+    "name": "overhead triceps extension",
+    "body_part": "triceps",
+    "target": "triceps brachii",
+    "equipment": "dumbbell or EZ curl bar",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Overhead_triceps_extension.gif/440px-Overhead_triceps_extension.gif",
+    "instructions": [
+      "Hold weight overhead with both hands.",
+      "Lower weight behind head by bending elbows.",
+      "Extend arms back up.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "skull crushers",
+    "body_part": "triceps",
+    "target": "triceps brachii",
+    "equipment": "EZ curl bar",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Skull_crusher.gif/440px-Skull_crusher.gif",
+    "instructions": [
+      "Lie on bench with EZ curl bar.",
+      "Lower bar towards forehead by bending elbows.",
+      "Extend arms back up.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "dips",
+    "body_part": "triceps",
+    "target": "triceps brachii",
+    "equipment": "dip bars or parallel bars",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Dips.gif/440px-Dips.gif",
+    "instructions": [
+      "Hold yourself on dip bars.",
+      "Lower body by bending elbows.",
+      "Push back up to start.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "close-grip bench press",
+    "body_part": "triceps",
+    "target": "triceps brachii",
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Close-grip_bench_press.gif/440px-Close-grip_bench_press.gif",
+    "instructions": [
+      "Lie on bench.",
+      "Grip barbell with hands shoulder-width apart.",
+      "Lower bar to chest.",
+      "Push back up."
+    ]
+  },
+  {
+    "name": "tricep kickbacks",
+    "body_part": "triceps",
+    "target": "triceps brachii",
+    "equipment": "dumbbells or cable machine",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Triceps_kickback.gif/440px-Triceps_kickback.gif",
+    "instructions": [
+      "Hold dumbbells or cable handles.",
+      "Bend over slightly.",
+      "Extend arms backward.",
+      "Return slowly."
+    ]
+  },
+  {
+    "name": "overhead cable triceps extension",
+    "body_part": "triceps",
+    "target": "triceps brachii",
+    "equipment": "cable machine",
+    "difficulty": "intermediate",
+    "img_url": "https://wger.de/media/exercise-images/140/Overhead-cable-triceps-extension-1.png",
+    "instructions": [
+      "Face away from cable machine.",
+      "Hold cable with both hands overhead.",
+      "Extend arms fully.",
+      "Return slowly."
+    ]
+  },
+  {
+    "name": "bench dips",
+    "body_part": "triceps",
+    "target": "triceps brachii",
+    "equipment": "bench",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bench_dip.gif/440px-Bench_dip.gif",
+    "instructions": [
+      "Place hands on bench behind you.",
+      "Lower body by bending elbows.",
+      "Push back up.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "tate press",
+    "body_part": "triceps",
+    "target": "triceps brachii",
+    "equipment": "dumbbells",
+    "difficulty": "intermediate",
+    "img_url": "https://wger.de/media/exercise-images/141/Tate-press-1.png",
+    "instructions": [
+      "Lie on bench holding dumbbells over chest.",
+      "Lower dumbbells towards shoulders with elbows flared.",
+      "Press back up.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "crossbody cable triceps extension",
+    "body_part": "triceps",
+    "target": "triceps brachii",
+    "equipment": "cable machine",
+    "difficulty": "intermediate",
+    "img_url": "https://wger.de/media/exercise-images/142/Crossbody-cable-triceps-extension-1.png",
+    "instructions": [
+      "Stand sideways to cable machine.",
+      "Grab handle and pull cable down across body.",
+      "Keep elbow fixed.",
+      "Return slowly."
+    ]
+  },
+  {
+    "name": "wrist curls",
+    "body_part": "forearms",
+    "target": "forearm flexors",
+    "equipment": "barbell or dumbbells",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Wrist_curl.gif/440px-Wrist_curl.gif",
+    "instructions": [
+      "Sit with forearms on thighs and wrists hanging.",
+      "Hold barbell or dumbbells with palms up.",
+      "Curl wrists upward.",
+      "Lower slowly."
+    ]
+  },
+  {
+    "name": "reverse wrist curls",
+    "body_part": "forearms",
+    "target": "forearm extensors",
+    "equipment": "barbell or dumbbells",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Reverse_wrist_curl.gif/440px-Reverse_wrist_curl.gif",
+    "instructions": [
+      "Sit with forearms on thighs and wrists hanging.",
+      "Hold weights with palms facing down.",
+      "Lift wrists upward.",
+      "Lower slowly."
+    ]
+  },
+  {
+    "name": "farmer's walk",
+    "body_part": "forearms",
+    "target": "forearms and grip",
+    "equipment": "heavy dumbbells or kettlebells",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Farmer%27s_walk.gif/440px-Farmer%27s_walk.gif",
+    "instructions": [
+      "Hold heavy weights at sides.",
+      "Walk forward maintaining grip.",
+      "Keep posture upright.",
+      "Walk for desired distance or time."
+    ]
+  },
+  {
+    "name": "plate pinches",
+    "body_part": "forearms",
+    "target": "forearm flexors",
+    "equipment": "weight plates",
+    "difficulty": "beginner",
+    "img_url": "https://wger.de/media/exercise-images/143/Plate-pinch-1.png",
+    "instructions": [
+      "Pinch two weight plates together.",
+      "Hold for time.",
+      "Release and repeat."
+    ]
+  },
+  {
+    "name": "hammer curls",
+    "body_part": "forearms",
+    "target": "brachialis and forearms",
+    "equipment": "dumbbells",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Hammer_curl.gif/440px-Hammer_curl.gif",
+    "instructions": [
+      "Stand holding dumbbells with palms facing in.",
+      "Curl dumbbells upward.",
+      "Lower slowly.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "reverse barbell curl",
+    "body_part": "forearms",
+    "target": "forearm extensors",
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Reverse_barbell_curl.gif/440px-Reverse_barbell_curl.gif",
+    "instructions": [
+      "Hold barbell with overhand grip.",
+      "Curl barbell upward keeping elbows stationary.",
+      "Squeeze forearms at the top.",
+      "Lower slowly."
+    ]
+  },
+  {
+    "name": "zottman curl",
+    "body_part": "forearms",
+    "target": "biceps and forearms",
+    "equipment": "dumbbells",
+    "difficulty": "intermediate",
+    "img_url": "https://wger.de/media/exercise-images/136/Zottman-curl-1.png",
+    "instructions": [
+      "Perform a dumbbell curl with palms up.",
+      "Rotate wrists at top so palms face down.",
+      "Lower the dumbbells slowly.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "wrist roller",
+    "body_part": "forearms",
+    "target": "forearm muscles",
+    "equipment": "wrist roller device or homemade setup",
+    "difficulty": "intermediate",
+    "img_url": "https://wger.de/media/exercise-images/144/Wrist-roller-1.png",
+    "instructions": [
+      "Hold wrist roller with both hands in front.",
+      "Roll the weight up by twisting wrists.",
+      "Slowly lower the weight by reversing motion.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "bench press",
+    "body_part": "chest",
+    "target": "pectoralis major",
+    "equipment": "barbell or dumbbells",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bench_press.gif/440px-Bench_press.gif",
+    "instructions": [
+      "Lie flat on a bench.",
+      "Grip the barbell with hands slightly wider than shoulder-width.",
+      "Lower the barbell to your chest.",
+      "Push the barbell back up until arms are fully extended."
+    ]
+  },
+  {
+    "name": "push-ups",
+    "body_part": "chest",
+    "target": "pectoralis major",
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Push-up.gif/440px-Push-up.gif",
+    "instructions": [
+      "Place hands slightly wider than shoulder-width on the floor.",
+      "Keep body straight and lower chest to floor.",
+      "Push back up to starting position."
+    ]
+  },
+  {
+    "name": "incline dumbbell press",
+    "body_part": "chest",
+    "target": "upper pectoralis major",
+    "equipment": "dumbbells, incline bench",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Incline_dumbbell_press.gif/440px-Incline_dumbbell_press.gif",
+    "instructions": [
+      "Sit on an incline bench holding dumbbells.",
+      "Press dumbbells up until arms are extended.",
+      "Lower dumbbells slowly back down."
+    ]
+  },
+  {
+    "name": "cable crossover",
+    "body_part": "chest",
+    "target": "pectoralis major",
+    "equipment": "cable machine",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Cable_crossover.gif/440px-Cable_crossover.gif",
+    "instructions": [
+      "Stand between two cable pulleys with handles in each hand.",
+      "With slight bend in elbows, pull hands together in front of chest.",
+      "Slowly return to start position.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "chest dips",
+    "body_part": "chest",
+    "target": "pectoralis major, triceps",
+    "equipment": "dip bars",
+    "difficulty": "advanced",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Dips.gif/440px-Dips.gif",
+    "instructions": [
+      "Hold yourself on dip bars with arms locked out.",
+      "Lean forward slightly and lower body until shoulders below elbows.",
+      "Push back up to start position.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "good mornings",
+    "body_part": "lower back",
+    "target": "erector spinae, hamstrings",
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Good_morning.gif/440px-Good_morning.gif",
+    "instructions": [
+      "Place barbell on upper back.",
+      "Keep knees slightly bent and back straight.",
+      "Bend at hips forward until torso is nearly parallel to floor.",
+      "Return to start position.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "bird dog",
+    "body_part": "lower back",
+    "target": "erector spinae, core",
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "img_url": "https://wger.de/media/exercise-images/145/Bird-dog-1.png",
+    "instructions": [
+      "Start on hands and knees.",
+      "Extend right arm forward and left leg back simultaneously.",
+      "Hold for a few seconds, keeping spine neutral.",
+      "Return to start position and switch sides.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "inverted row",
+    "body_part": "upper back",
+    "target": "rhomboids, traps, lats",
+    "equipment": "barbell in rack or TRX straps",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Inverted_row.gif/440px-Inverted_row.gif",
+    "instructions": [
+      "Lie under bar with bar at arm's length.",
+      "Grab bar with overhand grip, pull chest up to bar.",
+      "Lower body back down with control.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "lat pulldown",
+    "body_part": "upper back",
+    "target": "latissimus dorsi",
+    "equipment": "lat pulldown machine",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Lat_pulldown.gif/440px-Lat_pulldown.gif",
+    "instructions": [
+      "Sit at lat pulldown machine and grip bar wider than shoulder width.",
+      "Pull bar down to upper chest.",
+      "Slowly return to starting position.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "upright row",
+    "body_part": "traps",
+    "target": "trapezius, deltoids",
+    "equipment": "barbell or dumbbells",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Upright_row.gif/440px-Upright_row.gif",
+    "instructions": [
+      "Hold barbell or dumbbells with palms facing body.",
+      "Pull weights straight up to collarbone, elbows out.",
+      "Lower weights slowly.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "farmer's walk",
+    "body_part": "traps",
+    "target": "trapezius, forearms, grip",
+    "equipment": "dumbbells or kettlebells",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Farmer%27s_walk.gif/440px-Farmer%27s_walk.gif",
+    "instructions": [
+      "Hold heavy weights in each hand at your sides.",
+      "Walk forward with straight posture.",
+      "Keep shoulders back and core engaged.",
+      "Walk for desired distance or time."
+    ]
+  },
+  {
+    "name": "front raises",
+    "body_part": "shoulders",
+    "target": "anterior deltoid",
+    "equipment": "dumbbells",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Front_raise.gif/440px-Front_raise.gif",
+    "instructions": [
+      "Hold dumbbells in front of thighs.",
+      "Lift dumbbells forward to shoulder height.",
+      "Lower slowly.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "arnold press",
+    "body_part": "shoulders",
+    "target": "deltoids",
+    "equipment": "dumbbells",
+    "difficulty": "intermediate",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Arnold_press.gif/440px-Arnold_press.gif",
+    "instructions": [
+      "Hold dumbbells at shoulder height, palms facing you.",
+      "Rotate palms forward as you press weights overhead.",
+      "Lower back with controlled rotation.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "squat",
+    "body_part": "legs",
+    "target": "quadriceps, glutes, hamstrings",
+    "equipment": "barbell or bodyweight",
+    "difficulty": "beginner to advanced",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Squat.gif/440px-Squat.gif",
+    "instructions": [
+      "Stand with feet shoulder-width apart.",
+      "Bend knees and hips to lower body until thighs are parallel to floor.",
+      "Keep chest up and back straight.",
+      "Push through heels to stand back up.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "lunges",
+    "body_part": "legs",
+    "target": "quadriceps, glutes, hamstrings",
+    "equipment": "bodyweight or dumbbells",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Lunge.gif/440px-Lunge.gif",
+    "instructions": [
+      "Stand upright.",
+      "Step forward with one leg and lower hips until both knees are bent at 90 degrees.",
+      "Push back to start position.",
+      "Alternate legs and repeat."
+    ]
+  },
+  {
+    "name": "leg press",
+    "body_part": "legs",
+    "target": "quadriceps, glutes",
+    "equipment": "leg press machine",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Leg_press.gif/440px-Leg_press.gif",
+    "instructions": [
+      "Sit at the machine with feet shoulder-width on platform.",
+      "Push platform away by extending knees.",
+      "Slowly bend knees to return platform to start.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "calf raises",
+    "body_part": "calves",
+    "target": "gastrocnemius, soleus",
+    "equipment": "bodyweight or dumbbells",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Calf_raise.gif/440px-Calf_raise.gif",
+    "instructions": [
+      "Stand with feet shoulder-width apart.",
+      "Raise heels as high as possible.",
+      "Hold briefly and lower heels back down.",
+      "Repeat."
+    ]
+  },
+  {
+    "name": "plank",
+    "body_part": "core",
+    "target": "rectus abdominis, transverse abdominis",
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Plank.gif/440px-Plank.gif",
+    "instructions": [
+      "Start in forearm plank position, body in straight line.",
+      "Engage core and hold position for desired time.",
+      "Avoid sagging or raising hips.",
+      "Rest and repeat."
+    ]
+  },
+  {
+    "name": "bicycle crunch",
+    "body_part": "core",
+    "target": "rectus abdominis, obliques",
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Bicycle_crunch.gif/440px-Bicycle_crunch.gif",
+    "instructions": [
+      "Lie on back with hands behind head.",
+      "Bring knees up and alternate touching opposite elbow to knee.",
+      "Perform controlled twisting motions.",
+      "Repeat."
+    ]
+  }
+]

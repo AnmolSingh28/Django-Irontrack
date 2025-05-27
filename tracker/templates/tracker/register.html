@@ -96,7 +96,14 @@
 <div class="form-container">
     <div class="logo">FITNESShub</div>
 
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
+        {% if form.non_field_errors %}
+            <div class="error">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
         {% csrf_token %}
         <input type="text" name="fakeusernameremembered" style="display:none">
         <input type="password" name="fakepasswordremembered" style="display:none">
