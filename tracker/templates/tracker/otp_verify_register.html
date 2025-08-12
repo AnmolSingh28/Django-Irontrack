@@ -142,14 +142,11 @@
     </div>
 
     <script>
-        // Simple resend OTP functionality
         document.getElementById('resend-otp').addEventListener('click', function(e) {
             e.preventDefault();
-            // You would typically make an AJAX call here to resend OTP
+            
             alert('OTP has been resent to your email!');
         });
-
-        // Auto-advance input after 6 digits
         document.getElementById('otp').addEventListener('input', function(e) {
             if (this.value.length === 6) {
                 this.form.submit();

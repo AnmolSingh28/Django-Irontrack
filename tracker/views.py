@@ -9,10 +9,8 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from datetime import timedelta
 from .forms import  CustomUserCreationForm
-from django.db.models import Sum
-from datetime import datetime, timedelta
-from django.db.models import Count
-from django.views.decorators.csrf import csrf_exempt
+from datetime import timedelta
+from django.db.models import Count 
 
 @login_required
 def add_workout(request):
@@ -20,17 +18,14 @@ def add_workout(request):
         try:
             workout_name = request.POST['name']
             total_duration = int(request.POST.get('total_duration', 0))
-
             workout = Workout.objects.create(
                 name=workout_name,
                 user=request.user,
                 duration=round(total_duration / 60)
             )
-
             exercise_names = request.POST.getlist('exercise_name')
             reps_list = request.POST.getlist('reps')
             weight_list = request.POST.getlist('weight')
-
             for i in range(len(exercise_names)):
                 Exercise.objects.create(
                     workout=workout,
@@ -39,30 +34,22 @@ def add_workout(request):
                     weight=weight_list[i],
                     duration=0
                 )
-
             request.session['selected_exercises'] = []
             return redirect('logbook')
-
         except Exception as e:
             return render(request, 'tracker/add_workout.html', {
                 'error': f"An error occurred: {str(e)}"
             })
-
-    # 🟢 Force clear so it opens blank
     request.session['selected_exercises'] = []
     return render(request, 'tracker/add_workout.html', {
         'selected_exercises': []
     })
-
-
 def user_login(request):
     if request.method=="POST":
         username=request.POST['username']
         password=request.POST['password']
         print(f"Login attempt - Username: {username}")
-        
         user=authenticate(request,username=username,password=password)
-        
         if user is not None:
             if user.is_active:
                 login(request,user)
@@ -106,11 +93,11 @@ def register(request):
             cache.set(f'register_otp_{user.email}', otp, timeout=300)
             request.session['register_email'] = user.email
 
-            # Debug print
-            print(f"Generated OTP: {otp}")  # Check if OTP is generated
-            print(f"Session email: {request.session.get('register_email')}")  # Check session
+          
+            print(f"Generated OTP: {otp}")  
+            print(f"Session email: {request.session.get('register_email')}")  
 
-            # Send OTP email
+         
             try:
                 configuration = sib_api_v3_sdk.Configuration()
                 configuration.api_key['api-key'] = settings.BREVO_API_KEY
@@ -124,8 +111,7 @@ def register(request):
                     html_content=f"Your OTP is: {otp}"
                 )
                 api_instance.send_transac_email(email_data)
-                
-                # IMPORTANT: Return redirect after successful email send
+             
                 return redirect('verify_registration_otp')
                 
             except Exception as e:
@@ -146,30 +132,24 @@ def logout_view(request):
     request.session.flush()  
     return render(request, 'tracker/logout.html')
 
-from rest_framework_simplejwt.tokens import AccessToken
+
 from .models import User
 from django.shortcuts import render, redirect
 
 def verify_registration_otp(request):
-    # Check if email exists in session
     email = request.session.get('register_email')
     if not email:
         print("No email in session - redirecting to register")
         return redirect('register')
-
     if request.method == 'POST':
         otp_entered = request.POST.get('otp')
         otp_actual = cache.get(f'register_otp_{email}')
-        
-        print(f"Entered OTP: {otp_entered}, Actual OTP: {otp_actual}")  # Debug
-
+        print(f"Entered OTP: {otp_entered}, Actual OTP: {otp_actual}")  
         if otp_entered and otp_entered == otp_actual:
             try:
                 user = User.objects.get(email=email)
                 user.is_active = True
                 user.save()
-                
-                # Clean up
                 if 'register_email' in request.session:
                     del request.session['register_email']
                 cache.delete(f'register_otp_{email}')
@@ -181,35 +161,29 @@ def verify_registration_otp(request):
             except User.DoesNotExist:
                 print("User not found")
                 return redirect('register')
-        
-        # Wrong OTP
         print("Invalid OTP")
         return render(request, 'tracker/otp_verify_register.html', {
             'email': email,
             'error': 'Invalid OTP. Please try again.'
         })
-    
-    # GET request - show OTP form
-    print("Showing OTP form")  # Debug
+    print("Showing OTP form") 
     return render(request, 'tracker/otp_verify_register.html', {'email': email})
 def verification_success(request):
     return render(request, 'tracker/verification_success.html')
-from django.core.mail import send_mail
+
 from django.contrib.auth.models import User
 from django.urls import reverse
-from .utils import generate_password_reset_token
+
 from django.shortcuts import render  
 def forgot_password(request):
     if request.method == 'POST':
         email = request.POST.get('email', '').lower().strip()
         if not User.objects.filter(email=email).exists():
-            return render(request, 'tracker/user_not_found.html')
-        
+            return render(request, 'tracker/user_not_found.html')     
         otp = generate_otp()
         cache.set(f'forgot_otp_{email}', otp, timeout=300)
         request.session['reset_email'] = email
-        
-        # Send OTP email
+
         try:
             configuration = sib_api_v3_sdk.Configuration()
             configuration.api_key['api-key'] = settings.BREVO_API_KEY
@@ -239,7 +213,7 @@ def verify_password_otp(request):
         otp_actual = cache.get(f'forgot_otp_{email}')
         
         if otp_entered and otp_actual and otp_entered == otp_actual:
-            # Store verification in session
+
             request.session['otp_verified'] = True
             return redirect('reset_password')
         
@@ -263,15 +237,11 @@ def reset_password(request):
                 'email': email,
                 'error': 'Passwords do not match.'
             })
-        
-        # Update all users with this email (handles duplicate emails)
         users = User.objects.filter(email=email)
         if users.exists():
             for user in users:
                 user.set_password(new_password)
                 user.save()
-            
-            # Clear session and cache
             request.session.flush()
             cache.delete(f'forgot_otp_{email}')
             
@@ -321,13 +291,10 @@ from .forms import UserProfileForm
 @login_required
 def profile_view(request):
     user = request.user
-
-    # Create UserProfile if it doesn't exist
     profile, created = UserProfile.objects.get_or_create(
         user=user,
         defaults={'user_name': user.username}
     )
-
     if request.method == 'POST':
         form = UserProfileForm(request.POST, request.FILES, instance=profile)
         if form.is_valid():
@@ -357,16 +324,13 @@ def workout_detail(request, workout_id):
 @login_required
 def dash_board(request):
     user = request.user
-
     workouts = Workout.objects.filter(user=user)
     exercises = Exercise.objects.filter(workout__user=user)
-
     weight_data = defaultdict(float)
     duration_data = defaultdict(float)
     workout_days = set()
     total_weight = 0
     total_duration = 0
-
     for workout in workouts:
         date = workout.created_at.strftime('%Y-%m-%d')
         workout_days.add(date)
@@ -375,14 +339,11 @@ def dash_board(request):
 
         if workout.created_at.month == now().month:
             total_duration += duration_minutes
-
     for ex in exercises:
         date = ex.workout.created_at.strftime('%Y-%m-%d')
         weight_data[date] += float(ex.weight or 0)
-
         if ex.workout.created_at.month == now().month:
             total_weight += float(ex.weight or 0)
-
     context = {
         'total_weight': total_weight,
         'total_duration': int(total_duration),
@@ -399,10 +360,7 @@ def home(request):
         return redirect('user_login')
     return render(request,'tracker/home.html')
 def logbook(request):
-    #workouts = Workout.objects.all().order_by('-created_at')
-    #workouts = Workout.objects.all().prefetch_related('exercises')
     workouts = Workout.objects.all().filter(user=request.user).prefetch_related('exercises').order_by('-created_at')
-    #exercises = Exercise.objects.all()
     return render(request, 'tracker/logbook.html', {'workouts': workouts})#'exercises':exercises})
 
 def time_to_seconds(time_str):
@@ -418,8 +376,7 @@ from .models import Workout, Exercise
 def save_workout(request):
     if request.method == 'POST':
         workout_name = request.POST.get('name')
-        total_duration = int(request.POST.get('total_duration', 0))  # 🕒 get workout duration
-
+        total_duration = int(request.POST.get('total_duration', 0))  
         exercises_data = zip(
             request.POST.getlist('exercise_name[]'),
             request.POST.getlist('reps[]'),
@@ -455,9 +412,6 @@ def save_workout(request):
 
     return render(request, 'tracker/add_workout.html')
 
-
-
-
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -473,10 +427,9 @@ def profile_view(request):
         form = UserProfileForm(request.POST, request.FILES, instance=profile)
         if form.is_valid():
             form.save()
-            return redirect('profile')  # Redirect to refresh & show saved image
+            return redirect('profile')  
     else:
         form = UserProfileForm(instance=profile)
-
     return render(request, 'tracker/profile.html', {
         'form': form,
         'user_profile': profile,
@@ -504,7 +457,6 @@ def user_metrics(request):
     }
     return render(request, 'tracker/user_metrics.html', context)
 
-
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from .models import ExerciseLibrary
@@ -520,11 +472,8 @@ def exercise_by_category(request):
         data[category]=serializer.data
     return Response(data)
 
-import requests
-from django import urls
 
 from django.http import JsonResponse
-
 
 @api_view(['GET'])
 def exercise_by_category(request):
@@ -536,14 +485,6 @@ def exercise_by_category(request):
         data[body_part]=serializer.data
     return Response(data)    
 
-"""def exercise_picker(request):
-    categories = ExerciseLibrary.objects.values_list('body_part', flat=True).distinct()
-    data = {}
-    for body_part in categories:
-        exercises = ExerciseLibrary.objects.filter(body_part=body_part)
-        data[body_part] = exercises
-   
-    return render(request, 'tracker/add_workout/exercise_picker.html', {'data': data,'exercises':exercises})       """
 def exercise_picker(request):
     categories = ExerciseLibrary.objects.values_list('body_part', flat=True).distinct()
     data = {}
@@ -580,8 +521,6 @@ def select_exercise(request):
             })
 
         request.session['selected_exercises'] = selected_exercises
-
-      
         params = urlencode({'exercise': exercise_name})
         return redirect(f'/add_workout/?{params}')
 

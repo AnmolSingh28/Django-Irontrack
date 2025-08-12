@@ -126,9 +126,7 @@
          class="hover:text-red-400 hover:scale-105 transition-all duration-300">
          Start Workout
       </a>
-    </li>
-    <li>
-      <a href="{% url 'logbook' %}" 
+    </li><li><a href="{% url 'logbook' %}" 
          class="hover:text-red-400 hover:scale-105 transition-all duration-300">
          Logbook
       </a>
@@ -165,13 +163,7 @@
 {% else %}
   <img src="{% static 'images/dumbellpic.png' %}" class="w-8 h-8 rounded-full object-cover">
 {% endif %}
-   <!-- <a href="{% url 'profile' %}"> {% if user_profile.profile_picture %}
-    <img src="{{ user_profile.profile_picture.url }}" alt="User"
-         class="w-10 h-10 rounded-full object-cover border-2 border-red-500">
-{% else %}
-    <img src="{% static 'images/profile_placeholder.png' %}" alt="User"
-         class="w-10 h-10 rounded-full object-cover border-2 border-red-500">
-{% endif %}Profile</a>-->
+   
   </div>
 </div>
     </li>
