@@ -1,124 +1,108 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Roboto', sans-serif; /* Modern sans-serif font */
-            background: #121212; /* Dark background */
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            text-align: center;
-        }
+{% extends 'base.html' %}
 
-        h1 {
-            font-size: 60px;
-            font-weight: bold;
-            color: #E57373; /* Light red text color */
-            margin-bottom: 30px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            position: relative;
-            background: linear-gradient(45deg, #FF5252, #E57373); /* Gradient background for text */
-            background-clip: text; /* Clips the background to the text */
-            -webkit-background-clip: text; /* For Safari */
-            color: transparent;
-            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 255, 255, 0.5), 0 0 5px rgba(255, 255, 255, 0.3); /* Adds glow and shadow to text */
-            transition: transform 0.3s ease, text-shadow 0.3s ease, color 0.3s ease; /* Adds smooth transition */
-        }
+{% block title %}Dashboard{% endblock %}
 
-        h1:hover {
-            transform: scale(1.1); /* Makes text "pop out" */
-            text-shadow: 0px 0px 20px rgba(255, 0, 0, 0.7), 0 0 40px rgba(255, 255, 255, 0.8); /* Glowing effect */
-            color: #FF5252; /* Changes text color on hover */
-        }
+{% block content %}
+<div class="mt-24 px-6 md:px-12 text-white dark:text-white">
+<div class="text-center mb-2">
+  <h1 class="text-[60px] font-bold uppercase mb-1 transition-all duration-300 ease-in-out
+             bg-gradient-to-tr from-[#FF5252] to-[#E57373] bg-clip-text text-transparent
+             [text-shadow:3px_3px_5px_rgba(0,0,0,0.7),0_0_25px_rgba(255,255,255,0.5),0_0_5px_rgba(255,255,255,0.3)]
+             hover:bg-none hover:text-[#b30000] hover:[text-shadow:3px_3px_10px_rgba(179,0,0,0.8)]">
+    IronTrack 🏋️
+  </h1>
+</div>
 
-        .greeting {
-            font-size: 18px;
-            margin-bottom: 50px;
-            color: #B0BEC5; /* Light gray */
-        }
 
-        .dashboard-button {
-            display: inline-block;
-            width: 220px;
-            padding: 12px;
-            margin: 10px;
-            background-color: #333; /* Dark background for buttons */
-            border: 2px solid #444; /* Dark border */
-            border-radius: 8px;
-            color: #fff;
-            font-size: 16px;
-            font-weight: 500;
-            text-transform: uppercase;
-            cursor: pointer;
-            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5); /* 3D shadow effect */
-            transition: all 0.3s ease-in-out;
-        }
+    <p class="text-red-400 mt-1 text-center text-sm">Your ultimate fitness companion</p>
+  </div>
 
-        .dashboard-button:hover {
-            background-color: #444; /* Lighter dark background on hover */
-            border: 2px solid #FF5252; /* Light red border on hover */
-            color: #FF5252; /* Change text color on hover */
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7); /* 3D hover shadow effect */
-            transform: translateY(-3px); /* Button lifts up on hover */
-        }
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10 mt-8">
 
-        .dashboard-button:active {
-            transform: translateY(2px); /* Button presses down on click */
-            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3); /* Reduced shadow on active state */
-        }
+    <div class="bg-white dark:bg-[#1f1f1f] shadow-lg rounded-2xl p-6 flex flex-col gap-8">
+    
+      <div>
+        <h2 class="text-xl font-semibold text-red-600 mb-1">Weight Lifted (This Month)</h2>
+        <p class="text-3xl font-bold text-black dark:text-white">{{ total_weight }} kg</p>
+        <div class="w-full h-3 bg-gray-300 dark:bg-gray-700 rounded-full mt-3 overflow-hidden">
+          <div class="h-3 bg-red-400 rounded-full transition-all duration-500" style="width: {{ weight_percent }}%;"></div>
+        </div>
+      </div>
 
-        .button-container {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
+     
+      <div>
+        <h2 class="text-xl font-semibold text-red-600 mb-1">Total Duration (This Month)</h2>
+        <p class="text-3xl font-bold text-black dark:text-white">{{ total_duration }} mins</p>
+        <div class="w-full h-3 bg-gray-300 dark:bg-gray-700 rounded-full mt-3 overflow-hidden">
+          <div class="h-3 bg-red-500 rounded-full transition-all duration-500" style="width: {{ duration_percent }}%;"></div>
+        </div>
+      </div>
 
-        /* Fade-in effect */
-        @keyframes fadeIn {
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .entry {
-            animation: fadeIn 0.8s ease-out;
-        }
-    </style>
-</head>
-<body>
-    <h1 class="entry">IronTrack 🏋️</h1>
-
-    <div class="greeting entry">
-        <p>Welcome, {{ user.username }}!</p> 
     </div>
 
-    <div class="button-container">
-        <a href="{% url 'add_workout' %}">
-            <button class="dashboard-button entry">Start Workout</button>
-        </a>
-
-        <a href="{%url 'profile' %}">
-            <button class="dashboard-button entry">Profile</button>
-        </a>
-
-        <a href="{% url 'logbook' %}">
-            <button class="dashboard-button entry">Logbook</button>
-        </a>
+    
+    <div class="bg-white dark:bg-[#1f1f1f] rounded-2xl p-4 shadow-md max-h-[400px] overflow-hidden">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="changeMonth(-1)" class="text-red-500 text-xl font-bold">&#8592;</button>
+        <h2 id="month-year" class="text-lg font-semibold"></h2>
+        <button onclick="changeMonth(1)" class="text-red-500 text-xl font-bold">&#8594;</button>
+      </div>
+      <div class="grid grid-cols-7 gap-2 text-center text-sm" id="calendar-days"></div>
     </div>
-</body>
-</html>
+
+  </div>
+
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center mb-12">
+    <a href="{% url 'add_workout' %}" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-xl shadow transition duration-300">Start Workout</a>
+    <a href="{% url 'profile' %}" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-xl shadow transition duration-300">Profile</a>
+    <a href="{% url 'logbook' %}" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-xl shadow transition duration-300">Logbook</a>
+    <a href="{% url 'user_dashboard' %}" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-xl shadow transition duration-300">Dashboard</a>
+  </div>
+</div>
+
+
+<script>
+  const workoutDays = JSON.parse('{{ workout_days|escapejs }}');
+  let currentDate = new Date();
+
+  function renderCalendar() {
+    const calendar = document.getElementById('calendar-days');
+    const monthYear = document.getElementById('month-year');
+    calendar.innerHTML = '';
+
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    monthYear.textContent = currentDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    dayNames.forEach(day => {
+      const header = document.createElement('div');
+      header.innerText = day;
+      header.className = 'font-bold';
+      calendar.appendChild(header);
+    });
+
+    for (let i = 0; i < firstDay; i++) calendar.appendChild(document.createElement('div'));
+
+    for (let i = 1; i <= daysInMonth; i++) {
+      const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+      const cell = document.createElement('div');
+      cell.innerText = i;
+      cell.className = `p-2 rounded-lg ${workoutDays.includes(dateStr) ? 'bg-red-500 text-white font-bold' : 'bg-gray-100 dark:bg-gray-700'}`;
+      calendar.appendChild(cell);
+    }
+  }
+
+  function changeMonth(delta) {
+    currentDate.setMonth(currentDate.getMonth() + delta);
+    renderCalendar();
+  }
+
+  renderCalendar();
+</script>
+{% endblock %}

@@ -1,12 +1,15 @@
 # models.py
 from django.db import models
 from django.contrib.auth.models import User
+from django.utils import timezone
+import uuid
 
 class Workout(models.Model):
     user=models.ForeignKey(User, on_delete=models.CASCADE)
     workout = models.CharField(max_length=100)
     created_at = models.DateTimeField(auto_now_add=True)
     name=models.CharField(max_length=100, blank=True, null=True)
+    duration = models.PositiveIntegerField(default=0)
     
  
 
@@ -32,12 +35,10 @@ class UserProfile(models.Model):
     age = models.PositiveIntegerField(null=True, blank=True)
     height = models.DecimalField(max_digits=5, decimal_places=2,null=True, blank=True)  
     weight = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
-    #goal = models.CharField(max_length=100)
+    is_verified = models.BooleanField(default=False)
     gender= models.CharField(max_length=1, choices=GENDER_CHOICES,null=True)
     nationality = models.CharField(max_length=50, null=True, blank=True)
-    first_name = models.CharField(max_length=50, null=True, blank=True)
-    last_name = models.CharField(max_length=50, null=True, blank=True)
-   
+    user_name = models.CharField(max_length=100,null=True, blank=True)
     profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, null=True)
 
     def __str__(self):
@@ -54,3 +55,11 @@ class ExerciseLibrary(models.Model):
     def __str__(self):
         return f"{self.name} ({self.body_part}) ({self.img_url})"   
 
+class TwoFactorAuthentication(models.Model):
+    user=models.ForeignKey(User, on_delete=models.CASCADE)
+    code=models.CharField(max_length=6)
+    method = models.CharField(max_length=10, choices=(('email', 'Email'), ('sms', 'SMS')))
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_used=models.BooleanField(default=False)
+    def is_expired(self):
+        return timezone.now() > self.created_at + timezone.timedelta(minutes=10)

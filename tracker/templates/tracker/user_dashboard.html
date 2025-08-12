@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IronTrack - Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+    
+    }
+    h1, h2 {
+      text-align: center;
+      color: #00e676;
+    }
+    .big-chart-container {
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      flex: wrap;
+      gap: 1px;
+      margin-top: 20px;
+    
+    }
+   .chart-container {
+      margin-top: 30px;
+      background-color: #1e1e1e;
+      padding: 20px;
+      border-radius: 8px;
+      margin-left: 1rem;
+      margin-right: 1rem;
+      width: 35rem;
+    }
+    canvas {
+      background-color: #1c1c1c;
+      margin-top: 10px;
+    }
+    .calendar {
+      background-color: #1e1e1e;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 40px;
+      text-align: center;
+    }
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .calendar-day {
+      padding: 10px;
+      border-radius: 4px;
+      background-color: #2e2e2e;
+    }
+    .calendar-day.worked-out {
+      background-color: #00e676;
+      color: black;
+    }
+    .calendar-day-header {
+      font-weight: bold;
+    }
+    button {
+      background-color: #00e676;
+      color: black;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    } .back-button {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      background-color: #ff453a;
+      color: white;
+      border-radius: 8px;
+      margin-left: 18rem;
+      margin-top: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(255, 69, 58, 0.4);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+            }
+    
+      .back-button:hover {
+      background-color: #ff5e57;
+      transform: translateY(-2px);
+            }
+   .centering-the-button {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+      margin-right: 17rem;
+    }
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .filters button {
+      background-color: #333;
+      color: #00e676;
+      padding: 8px 16px;
+      border: 1px solid #00e676;
+    }
+    .filters button.active {
+      background-color: #00e676;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome, {{ user.username }}</h1>
+  <div class= "centering-the-button">
+ <a href="{% url 'dash_board' %}" class="back-button">← Back to Dashboard</a> </div>
+  <div class="calendar">
+    <div class="calendar-header">
+      <button onclick="changeMonth(-1)">&#8592;</button>
+      <h2 id="month-year"></h2>
+      <button onclick="changeMonth(1)">&#8594;</button>
+    </div>
+    <div class="calendar-grid" id="calendar-days"></div>
+  </div>
+
+  <div class="filters">
+    <button onclick="changeRange('week')" id="week-btn">Week</button>
+    <button onclick="changeRange('month')" id="month-btn" class="active">Month</button>
+    <button onclick="changeRange('year')" id="year-btn">Year</button>
+  </div>
+
+<div class='big-chart-container'> 
+  <div class="chart-container">
+    <h2>Total Weight Lifted</h2>
+    <canvas id="weightChart"></canvas>
+  </div>
+
+  <div class="chart-container">
+    <h2>Total Reps</h2>
+    <canvas id="repsChart"></canvas>
+  </div>
+
+  <div class="chart-container">
+    <h2>Total Workout Duration</h2>
+    <canvas id="durationChart"></canvas>
+  </div>
+  </div>
+
+  <script>
+
+    const weightData = JSON.parse('{{ weight_data|escapejs }}');
+    const repsData = JSON.parse('{{ reps_data|escapejs }}');
+    const durationData = JSON.parse('{{ duration_data|escapejs }}');
+    const workoutDays = JSON.parse('{{ workout_days|escapejs }}');
+
+    let currentRange = 'month';
+
+    const weightChart = new Chart(document.getElementById('weightChart'), {
+      type: 'line',
+      data: {
+        labels: Object.keys(weightData),
+        datasets: [{
+          label: 'Weight (kg)',
+          data: Object.values(weightData),
+          borderColor: '#00e676',
+          backgroundColor: 'rgba(0, 230, 118, 0.2)',
+          fill: true,
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    const repsChart = new Chart(document.getElementById('repsChart'), {
+      type: 'line',
+      data: {
+        labels: Object.keys(repsData),
+        datasets: [{
+          label: 'Reps',
+          data: Object.values(repsData),
+          borderColor: '#ff4081',
+          backgroundColor: 'rgba(255, 64, 129, 0.2)',
+          fill: true,
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    const durationChart = new Chart(document.getElementById('durationChart'), {
+      type: 'line',
+      data: {
+        labels: Object.keys(durationData),
+        datasets: [{
+          label: 'Duration (mins)',
+          data: Object.values(durationData),
+          borderColor: '#448aff',
+          backgroundColor: 'rgba(68, 138, 255, 0.2)',
+          fill: true,
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    let currentDate = new Date();
+
+    function renderCalendar() {
+      const calendar = document.getElementById('calendar-days');
+      const monthYear = document.getElementById('month-year');
+      calendar.innerHTML = '';
+
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      monthYear.textContent = currentDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+
+      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      dayNames.forEach(day => {
+        const dayHeader = document.createElement('div');
+        dayHeader.classList.add('calendar-day-header');
+        dayHeader.innerText = day;
+        calendar.appendChild(dayHeader);
+      });
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        calendar.appendChild(empty);
+      }
+
+      for (let i = 1; i <= daysInMonth; i++) {
+        const cell = document.createElement('div');
+        cell.classList.add('calendar-day');
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+        cell.innerText = i;
+        if (workoutDays.includes(dateStr)) {
+          cell.classList.add('worked-out');
+        }
+        calendar.appendChild(cell);
+      }
+    }
+
+    function changeMonth(delta) {
+      currentDate.setMonth(currentDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    renderCalendar();
+
+    function changeRange(range) {
+      currentRange = range;
+      document.querySelectorAll('.filters button').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`${range}-btn`).classList.add('active');
+    }
+  </script>
+</body>
+</html>

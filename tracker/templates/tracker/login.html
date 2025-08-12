@@ -105,6 +105,13 @@
         .form-link:hover {
             text-decoration: underline;
         }
+        .forgot-link {
+          display: block;
+          margin-top: 10px;
+          color: #007bff;
+          text-decoration: underline;
+          cursor: pointer;
+    }
 
     </style>
 </head>
@@ -113,12 +120,13 @@
     <div class="form-container">
         <h1>IronTrack 🏋️</h1>
 
-        <form method="POST" action="{% url 'user_login' %}">
+        <form method="POST" action="{% url 'user_login' %}" autocomplete="off">
             {% csrf_token %}
-            <input type="text" name="username" placeholder="Username" class="input-field" required>
-            <input type="password" name="password" placeholder="Password" class="input-field" required>
+            <input type="text" name="username" placeholder="Username" autocomplete="off" class="input-field" required>
+            <input type="password" name="password" placeholder="Password" autocomplete="new-password" class="input-field" required>
 
             <button type="submit" class="submit-btn">Login</button>
+            <a href="{% url 'forgot_password' %}" class="forgot-link">Forgot Password?</a>
 
             <a href="{% url 'register' %}" class="form-link">Don't have an account? Register</a>
         </form>

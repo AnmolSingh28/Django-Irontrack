@@ -1,403 +1,754 @@
 
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <title>Add Workout | IronTrack</title>
-      <style>
-        body {
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-          background-color: #1c1c1e;
-          color: #f2f2f2;
-          margin: 0;
-          padding: 30px;
-        }
-    
-        .container {
-          max-width: 800px;
-          margin: 0 auto;
-        }
-    
-        .back-button {
-          display: inline-block;
-          margin-bottom: 20px;
-          padding: 10px 16px;
-          background-color: #ff453a;
-          color: white;
-          border-radius: 8px;
-          text-decoration: none;
-          font-weight: 500;
-          box-shadow: 0 4px 12px rgba(255, 69, 58, 0.4);
-          transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-    
-        .back-button:hover {
-          background-color: #ff5e57;
-          transform: translateY(-2px);
-        }
-    
-        .workout-header {
-          background-color: #2c2c2e;
-          padding: 25px;
-          border-radius: 15px;
-          text-align: center;
-          margin-bottom: 30px;
-          box-shadow: 0 0 10px rgba(255, 69, 58, 0.2);
-        }
-    
-        .workout-header h2 {
-          margin: 0;
-          font-size: 28px;
-          color: #ffffff;
-          text-shadow: 1px 1px 6px rgba(255, 69, 58, 0.6);
-        }
-    
-        .workout-header p {
-          margin-top: 8px;
-          font-size: 14px;
-          color: #aaa;
-        }
-    
-        label {
-          font-weight: 600;
-          margin-top: 12px;
-          font-size: 16px;
-          color: #f2f2f2;
-          display: block;
-        }
-    
-        input[type="text"],
-        input[type="number"] {
-          width: 95%;
-          padding: 10px;
-          margin-top: 6px;
-          margin-bottom: 16px;
-          border: 1px solid #444;
-          border-radius: 6px;
-          background-color: #3a3a3c;
-          color: #f2f2f2;
-          font-size: 15px;
-        }
-    
-        .exercise-block {
-          background-color: #3a3a3c;
-          border-left: 4px solid #ff9f0a;
-          border-radius: 12px;
-          padding: 15px;
-          margin-top: 15px;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-        }
-        
-        .form{
-          height: 10vh;
-        }
-    
-        .exercise-block input {
-          background-color: #2c2c2e;
-          color: #f2f2f2;
-        }
-    
-        .error {
-          color: #dc2626;
-          font-weight: 500;
-          text-align: center;
-          margin-bottom: 20px;
-        }
-    
-        .btn {
-          display: inline-block;
-          padding: 12px 20px;
-          font-size: 15px;
-          font-weight: 500;
-          border: none;
-          border-radius: 8px;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          margin-top: 20px;
-          text-transform: uppercase;
-        }
-    
-        .btn-add {
-          background-color: #10b981;
-          color: white;
-          margin-right: 10px;
-          box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
-        }
-    
-        .btn-add:hover {
-          background-color: #059669;
-          transform: scale(1.05);
-          box-shadow: 0 12px 40px rgba(16, 185, 129, 0.3);
-        }
-    
-        .btn-add:active {
-          background-color: #047857;
-          transform: scale(0.98);
-        }
-    
-        .btn-save {
-          background-color: #ff9f0a;
-          color: white;
-          box-shadow: 0 6px 20px rgba(255, 159, 10, 0.3);
-        }
-    
-        .btn-save:hover {
-          background-color: #f79c42;
-          transform: scale(1.05);
-          box-shadow: 0 12px 40px rgba(255, 159, 10, 0.3);
-        }
-    
-        .btn-save:active {
-          background-color: #f57c20;
-          transform: scale(0.98);
-        }
-    
-        hr {
-          border: none;
-          border-top: 1px solid #444;
-          margin: 30px 0;
-        }
-    
-        @media (max-width: 600px) {
-          .container {
-            padding: 15px;
-          }
-    
-          .btn {
-            width: 100%;
-            margin-bottom: 10px;
-          }
-        }
-        .timer-section {
-          background-color: #2d2d2f;
-          border-radius: 8px;
-          padding: 20px;
-          margin: 10px 0;
-          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-      }
-  
-      .live-timer {
-          font-size: 24px;
-          font-weight: bold;
-          color: #ff9f0a;
-          margin-right: 15px;
-      }
-  
-      .timer-controls {
-          display: flex;
-          align-items: center;
-          justify-content: flex-start;
-      }
-  
-      button {
-          background-color: #4CAF50;
-          border: none;
-          color: white;
-          font-size: 16px;
-          padding: 10px 20px;
-          margin-left: 10px;
-          border-radius: 5px;
-          cursor: pointer;
-          transition: background-color 0.3s ease, transform 0.2s ease;
-          font-weight: 600;
-      }
-  
-      button:hover {
-          background-color: #45a049;
-          transform: scale(1.05);
-      }
-  
-      button:active {
-          transform: scale(0.98);
-      }
-  
-      input[type="text"], input[type="number"] {
-          font-size: 16px;
-          padding: 8px 10px;
-          margin-top: 10px;
-          margin-left: 10px;
-          border-radius: 5px;
-          border: 1px solid #ccc;
-          background-color: #333;
-          color: #fff;
-      }
-  
-      .timer-buttons {
-          display: flex;
-          align-items: center;
-      }
-  
-      .reset-button {
-          background-color: #f44336;
-          margin-left: 10px;
-      }
-  
-      .reset-button:hover {
-          background-color: #e53935;
-      }
-  
-      .timer-container {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-      }
-      .exercise-container{
-        width=85%;
-        height
-      }
-      </style>
-   
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Workout | IronTrack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+  <style>
+  body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #121212;
+  margin: 0;
+  padding: 0;
+  color: #f0f0f0;
+}
+
+.container {
+  max-width: 850px;
+  margin: 40px auto;
+  background-color: #1e1e1e;
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+.workout-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.workout-header h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  color: red;
+}
+
+.workout-header p {
+  font-size: 16px;
+  color: #aaa;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #ccc;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background-color: #222;
+  color: #fff;
+  font-size: 15px;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: #00ffc8;
+  background-color: #2c2c2c;
+}
+
+.btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-add-exercise {
+  background-color: #00ffc8;
+  color: #000;
+  margin-bottom: 25px;
+}
+
+.btn-add-exercise:hover {
+  background-color: #00d6aa;
+}
+
+.btn-save-workout {
+  background-color: #4caf50;
+  color: white;
+  margin-top: 30px;
+}
+
+.btn-save-workout:hover {
+  background-color: #388e3c;
+}
+
+.exercise-block {
+  background-color: #1a1a1a;
+  border: 1px solid #2d2d2d;
+  padding: 20px 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.exercise-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.exercise-name {
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+}
+
+.btn-add-set {
+  background-color: #2979ff;
+  color: white;
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.btn-add-set:hover {
+  background-color: #1565c0;
+}
+
+.set-block {
+  border-top: 1px dashed #333;
+  padding-top: 14px;
+  margin-top: 14px;
+  transition: background-color 0.3s ease, border-left 0.3s ease;
+  animation: fadeScaleIn 0.4s ease;
+}
+
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.set-block.completed {
+  background-color: #1b3b1b;
+  border-left: 4px solid #4caf50;
+  border-radius: 6px;
+}
+
+.set-block.completed .set-label {
+  color: #4caf50;
+}
+
+.set-label {
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #aaa;
+  transition: color 0.3s ease;
+}
+
+.input-inline {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.input-inline input {
+  flex: 1;
+  min-width: 100px;
+  background-color: #2c2c2c;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+  </style>
+  <style>
+  .modern-button {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 28px;
+    border-radius: 6px;
+    background-color: #8B0000; 
+   color:white
+    margin-left:49rem;
+    margin-bottom: 2rem;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    margin-left:59rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: color 0.4s ease-in-out;
+}
+
+.modern-button::after {
+    content: "";
+    position: absolute;
+  left:0;
+  right:0;
+    height: 100%;
+    width: 0%;
+    background-color: #ff4d4d; /* hover red */
+    transition: width 0.4s ease-in-out;
+    z-index: 0;
+}
+
+.modern-button:hover::after {
+    width: 100%;
+    left: 0;
+    right: auto;
+}
+
+.modern-button span {
+    position: relative;
+    z-index: 1;
+}
+.add-exercise-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+}
+
+.add-exercise-btn {
+  display: inline-flex;
+  align-items: center;
+  background-color: #8B0000; 
+  color: #fff;
+  padding: 0.5em 1em;
+  border-radius: 0.5em;
+  text-decoration: none;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  width: fit-content;
+}
+
+.add-exercise-btn .icon {
+  margin-right: 0.5em;
+  font-size: 1.2em;
+}
+
+.add-exercise-btn:hover {
+  background-color: #a80000;
+  transform: scale(1.05);
+}
+@media (max-width: 600px) {
+  .add-exercise-container {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .add-exercise-btn {
+    padding: 0.4em 0.8em;
+    font-size: 0.9rem;
+  }
+
+  .add-exercise-btn .icon {
+    font-size: 1em;
+  }
+}
+
+.add-an-exercise-btn {
+  background: #a80000;
+  color: white;
+  font-family: inherit;
+  padding: 0.35em;
+  padding-left: 1.2em;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Montserrat', sans-serif;  
+  border-radius: 0.9em;
+  border: none;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 0 1.6em -0.6em #a80000;
+  overflow: hidden;
+  position: relative;
+  height: 2.8em;
+  padding-right: 3.3em;
+  cursor: pointer;
+}
+
+.add-an-exercise-btn .icon {
+  background: white;
+  margin-left: 1em;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.2em;
+  width: 2.2em;
+  border-radius: 0.7em;
+  box-shadow: 0.1em 0.1em 0.6em 0.2em #a80000;
+  right: 0.3em;
+  transition: all 0.3s;
+}
+
+.add-an-exercise-btn:hover .icon {
+  width: calc(100% - 0.6em);
+}
+
+.add-an-exercise-btn .icon svg {
+  width: 1.1em;
+  transition: transform 0.3s;
+  color: #a80000;
+}
+
+.add-an-exercise-btn:hover .icon svg {
+  transform: translateX(0.1em);
+}
+
+.add-an-exercise-btn:active .icon {
+  transform: scale(0.95);
+}
+
+
+.button {
+  display: block;
+ position: relative;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+bottom:3rem;
+  overflow: hidden;
+  outline: none;
+  background-color: transparent;
+  cursor: pointer;
+  border: 0;
+}
+
+.button:before,
+.button:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  inset: 7px;
+}
+
+.button:before {
+  border: 4px solid #f0eeef;
+  transition: opacity 0.4s cubic-bezier(0.77, 0, 0.175, 1) 80ms,
+    transform 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 80ms;
+}
+
+.button:after {
+  border: 4px solid #96daf0;
+  transform: scale(1.3);
+  transition: opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+}
+
+.button:hover:before,
+.button:focus:before {
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.button:hover:after,
+.button:focus:after {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.4s cubic-bezier(0.77, 0, 0.175, 1) 80ms,
+    transform 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 80ms;
+}
+
+.button-box {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.button-elem {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 17px 18px 0 18px;
+  transform: rotate(180deg);
+  fill: #f0eeef;
+}
+
+.button:hover .button-box,
+.button:focus .button-box {
+  transition: 0.4s;
+  transform: translateX(-56px);
+}
+
+</style>
+
+<button class="modern-red-button" type="submit"><span>Save Workout</span></button>
+
+</style>
+</head>
 <body>
   <div class="container">
+ 
+
+
     <div class="workout-header">
       <h2>🏋️ Add Workout</h2>
+   
+      <button class="button" onclick="confirmEndWorkout()" type="button">
+  <div class="button-box">
+    <span class="button-elem">
+      <svg viewBox="0 0 46 40" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M46 20.038c0-.7-.3-1.5-.8-2.1l-16-17c-1.1-1-3.2-1.4-4.4-.3-1.2 1.1-1.2 3.3 0 4.4l11.3 11.9H3c-1.7 0-3 1.3-3 3s1.3 3 3 3h33.1l-11.3 11.9c-1 1-1.2 3.3 0 4.4 1.2 1.1 3.3.8 4.4-.3l16-17c.5-.5.8-1.1.8-1.9z"
+        ></path>
+      </svg>
+    </span>
+    <span class="button-elem">
+      <svg viewBox="0 0 46 40">
+        <path
+          d="M46 20.038c0-.7-.3-1.5-.8-2.1l-16-17c-1.1-1-3.2-1.4-4.4-.3-1.2 1.1-1.2 3.3 0 4.4l11.3 11.9H3c-1.7 0-3 1.3-3 3s1.3 3 3 3h33.1l-11.3 11.9c-1 1-1.2 3.3 0 4.4 1.2 1.1 3.3.8 4.4-.3l16-17c.5-.5.8-1.1.8-1.9z"
+        ></path>
+      </svg>
+    </span>
+  </div>
+</button>
       <p>Log exercises and track your progress on IronTrack</p>
     </div>
-
-    {% if error %}
-      <div class="error">{{ error }}</div>
-    {% endif %}
-
-    <form method="post" action="{% url 'save_workout' %}">
+    <form method="post" autocomplete="off" action="{% url 'save_workout' %}" onsubmit="clearLocalStorage()">
       {% csrf_token %}
+      <input type="hidden" name="total_duration" id="total_duration">
       <label for="name">Workout Name:</label>
-      <input type="text" name="name" placeholder="e.g., Upper Body Strength" required />
-
-      <hr />
-
-      <div id="exercise-container">
-        {% for i in "1" %}
-        <div class="exercise-block">
-          <label>Exercise {{ forloop.counter }}:</label>
-          <label>Exercise Name:</label>
-          <input type="text" name="exercise_name[]" placeholder="e.g., Push Ups" />
-          <label> Exercise Picker:</label>
-          <a href="exercise_picker">Exercise Picker</a>
-          <label>Reps:</label>
-          <input type="number" name="reps[]" placeholder="e.g., 15" />
-
-          <label>Weight:</label>
-          <input type="number" name="weight[]" placeholder="e.g., 20 (kg/lbs)" />
-
-          <label>Duration:</label>
-          <div class="timer-section">
-            <label for="duration_{{ forloop.counter }}">Duration (seconds):</label>
-            <input type="text" id="duration_{{ forloop.counter }}" name="duration[]" readonly>
-
-            <div>
-              <button type="button" class="start-button" onclick="startTimer(this, {{ forloop.counter }})">Start</button>
-              <button type="button" class="stop-button" onclick="stopTimer(this, {{ forloop.counter }})" style="display:none;">Stop</button>
-              <button type="button" class="reset-button" onclick="resetTimer(this, {{ forloop.counter }})">Reset</button>
-            </div>
-            <span class="live-timer">00:00:00</span>
-          </div>
-
-        </div>
-        {% endfor %}
-      </div>
-
-      <button type="button" class="btn btn-add" onclick="addExercise()">+ Add Exercise</button>
-      <button type="submit" class="btn btn-save">💾 Save Workout</button>
-    </form>
-  </div>
-
-  <script>
-    let exerciseCount = 2;
-
-    function addExercise() {
-      const container = document.getElementById("exercise-container");
-
-      const block = document.createElement("div");
-      block.className = "exercise-block";
-
-      block.innerHTML = `
-        <label>Exercise ${exerciseCount}:</label>
-        <label>Exercise Name:</label>
-        <input type="text" name="exercise_name[]" placeholder="e.g., Pull Ups" />
-
-        <label>Reps:</label>
-        <input type="number" name="reps[]" placeholder="e.g., 10" />
-
-        <label>Weight:</label>
-        <input type="number" name="weight[]" placeholder="e.g., 30" />
-
-        <label>Duration:</label>
-        <div class="timer-section">
-          <label for="duration_${exerciseCount}">Duration (seconds):</label>
-          <input type="text" id="duration_${exerciseCount}" name="duration[]" readonly>
-
-          <div>
-            <button type="button" class="start-button" onclick="startTimer(this, ${exerciseCount})">Start</button>
-            <button type="button" class="stop-button" onclick="stopTimer(this, ${exerciseCount})" style="display:none;">Stop</button>
-            <button type="button" class="reset-button" onclick="resetTimer(this, ${exerciseCount})">Reset</button>
-          </div>
-          <span class="live-timer">0s</span>
-        </div>
-      `;
-
-      container.appendChild(block);
-      exerciseCount++;
-    }
-
-    const timers = new Map();
-    function startTimer(btn, exerciseId) {
-      const container = btn.closest('.timer-section');
-      const durationInput = container.querySelector('input[name="duration[]"]');
-      const display = container.querySelector('.live-timer');
-     
-      if (timers.has(exerciseId)) return;
-
-      let seconds = 0;
-      const interval = setInterval(() => {
-        seconds++;
-        const hours = Math.floor(seconds / 3600);
-        const minutes = Math.floor((seconds % 3600) / 60);
-        const remainingSeconds = seconds % 60;
-
-        const timeFormatted = `${pad(hours)}:${pad(minutes)}:${pad(remainingSeconds)}`;
-        display.textContent = timeFormatted;
-        durationInput.value = timeFormatted;
-      }, 1000);
-
-      timers.set(exerciseId, { interval, seconds });
-
-      container.querySelector('.start-button').style.display = 'none';
-      container.querySelector('.stop-button').style.display = 'inline-block';
-    }
-
-    
-    function stopTimer(btn, exerciseId) {
-      const container = btn.closest('.timer-section');
-      const timerData = timers.get(exerciseId);
-
-      if (timerData) {
-        clearInterval(timerData.interval);
-        timers.delete(exerciseId);
-
-        container.querySelector('.stop-button').style.display = 'none';
-        container.querySelector('.start-button').style.display = 'inline-block';
-      }
-    }
-
-    function resetTimer(btn, exerciseId) {
-      stopTimer(btn, exerciseId);
-
-      const container = btn.closest('.timer-section');
-      container.querySelector('.live-timer').textContent = '00:00:00';
-      container.querySelector('input[name="duration[]"]').value = '';
-
-      timers.set(exerciseId, { interval: null, seconds: 0 });
-
-      container.querySelector('.start-button').style.display = 'inline-block';
-      container.querySelector('.stop-button').style.display = 'none';
-    }
+      <input type="text" id="name" name="name" placeholder="e.g., Push Day" required />
 
    
-    function pad(number) {
-      return number < 10 ? `0${number}` : number;
+<button class="add-an-exercise-btn" type="button" onclick="goToExercisePicker()">
+Add an Exercise
+  <div class="icon">
+    <svg
+      height="24"
+      width="24"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M0 0h24v24H0z" fill="none"></path>
+      <path
+        d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"
+        fill="currentColor"
+      ></path>
+    </svg>
+  </div>
+</button>
+
+
+
+      <div id="exercises-container">
+      
+      </div>
+<div class="timer-container" style="margin-bottom: 30px; text-align: center;">
+  <h3>⏱ Workout Timer</h3>
+  <div id="timer-display" style="font-size: 28px; font-weight: bold; margin-bottom: 12px;">00:00:00</div>
+  <div class="timer-controls">
+    <button type="button" class="btn" onclick="startTimer()">▶ Start</button>
+    <button type="button" class="btn" onclick="pauseTimer()">⏸ Pause</button>
+    <button type="button" class="btn" onclick="resetTimer()">🔄 Reset</button>
+  </div>
+  <input type="hidden" name="duration" id="duration"/>
+</div>
+
+</div>
+    <button class="modern-button" type="submit"><span>Save Workout</span></button>
+    </form>
+  </div>
+<script>
+  let timerDisplay = document.getElementById('timer-display');
+  let durationInput = document.getElementById('duration');
+
+  let interval = null;
+  let totalSeconds = parseInt(localStorage.getItem('workout_time')) || 0;
+  let lastStart = parseInt(localStorage.getItem('workout_start_time')) || null;
+
+  function formatTime(seconds) {
+    const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
+    const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+    const secs = String(seconds % 60).padStart(2, '0');
+    return `${hrs}:${mins}:${secs}`;
+  }
+
+  function updateDisplay() {
+    let currentTotal = totalSeconds;
+    if (lastStart) {
+      const now = Math.floor(Date.now() / 1000);
+      currentTotal += now - lastStart;
     }
+    timerDisplay.textContent = formatTime(currentTotal);
+    durationInput.value = currentTotal;
+  }
+
+  function startTimer() {
+    if (!interval) {
+      lastStart = Math.floor(Date.now() / 1000);
+      localStorage.setItem('workout_start_time', lastStart);
+      interval = setInterval(updateDisplay, 1000);
+    }
+  }
+
+  function pauseTimer() {
+    if (interval) {
+      clearInterval(interval);
+      interval = null;
+
+      const now = Math.floor(Date.now() / 1000);
+      totalSeconds += now - lastStart;
+      lastStart = null;
+
+      localStorage.setItem('workout_time', totalSeconds);
+      localStorage.removeItem('workout_start_time');
+      updateDisplay();
+    }
+  }
+;
+
+  function resetTimer() {
+    clearInterval(interval);
+    interval = null;
+    totalSeconds = 0;
+    lastStart = null;
+
+    localStorage.setItem('workout_time', '0');
+    localStorage.removeItem('workout_start_time');
+
+    updateDisplay();
+  }
+  window.addEventListener('load', () => {
+    updateDisplay();
+    if (lastStart) {
+      interval = setInterval(updateDisplay, 1000);
+    }
+  });
+  document.querySelector("form").addEventListener("submit", () => {
+    pauseTimer();
+    localStorage.removeItem('workout_time');
+    localStorage.removeItem('workout_start_time');
+  });
+  function getCurrentTotalSeconds() {
+  let currentTotal = totalSeconds;
+  if (lastStart) {
+    const now = Math.floor(Date.now() / 1000);
+    currentTotal += now - lastStart;
+  }
+  return currentTotal;
+}
+
+document.querySelector("form").addEventListener("submit", () => {
+  pauseTimer();
+  document.getElementById('total_duration').value = getCurrentTotalSeconds();
+
+  localStorage.removeItem('workout_time');
+  localStorage.removeItem('workout_start_time');
+});
+</script>
+  <script>
+  
+
+    const exercisesContainer = document.getElementById('exercises-container');
+    const workoutNameInput = document.getElementById('name');
+    let exercises = [];
+
+    function renderExercises() {
+      exercisesContainer.innerHTML = '';
+      exercises.forEach((ex, exIndex) => {
+        const exDiv = document.createElement('div');
+        exDiv.className = 'exercise-block';
+
+        const header = document.createElement('div');
+        header.className = 'exercise-header';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'exercise-name';
+        nameSpan.textContent = ex.name;
+
+        const addSetBtn = document.createElement('button');
+        addSetBtn.type = 'button';
+        addSetBtn.className = 'btn-add-set';
+        addSetBtn.textContent = '+ Add Set';
+        addSetBtn.onclick = () => {
+          ex.sets.push({ weight: '', reps: '' });
+          saveState();
+          renderExercises();
+        };
+
+        header.appendChild(nameSpan);
+        header.appendChild(addSetBtn);
+        exDiv.appendChild(header);
+
+        ex.sets.forEach((set, setIndex) => {
+          const setDiv = document.createElement('div');
+          setDiv.className = 'set-block';
+
+          const setLabel = document.createElement('div');
+          setLabel.className = 'set-label';
+          setLabel.textContent = `Set ${setIndex + 1}`;
+
+          const inputsDiv = document.createElement('div');
+          inputsDiv.className = 'input-inline';
+
+          const weightInput = document.createElement('input');
+          weightInput.type = 'number';
+          weightInput.name = 'weight[]';
+          weightInput.placeholder = 'Weight';
+          weightInput.value = set.weight;
+          weightInput.oninput = (e) => {
+            set.weight = e.target.value;
+            saveState();
+          };
+
+          const repsInput = document.createElement('input');
+          repsInput.type = 'number';
+          repsInput.name = 'reps[]';
+          repsInput.placeholder = 'Reps';
+          repsInput.value = set.reps;
+          repsInput.oninput = (e) => {
+            set.reps = e.target.value;
+            saveState();
+          };
+
+          const hiddenName = document.createElement('input');
+          hiddenName.type = 'hidden';
+          hiddenName.name = 'exercise_name[]';
+          hiddenName.value = ex.name;
+
+          const hiddenDuration = document.createElement('input');
+          hiddenDuration.type = 'hidden';
+          hiddenDuration.name = 'duration[]';
+          hiddenDuration.value = '0';
+
+          inputsDiv.appendChild(weightInput);
+          inputsDiv.appendChild(repsInput);
+          setDiv.appendChild(setLabel);
+          setDiv.appendChild(inputsDiv);
+          setDiv.appendChild(hiddenName);
+          setDiv.appendChild(hiddenDuration);
+          exDiv.appendChild(setDiv);
+        });
+
+        exercisesContainer.appendChild(exDiv);
+      });
+    }
+
+    function saveState() {
+      localStorage.setItem('workout_name', workoutNameInput.value);
+      localStorage.setItem('exercises', JSON.stringify(exercises));
+    }
+
+    function loadState() {
+      const storedName = localStorage.getItem('workout_name');
+      const storedExercises = localStorage.getItem('exercises');
+
+      if (storedName) {
+        workoutNameInput.value = storedName;
+      }
+
+      if (storedExercises) {
+        exercises = JSON.parse(storedExercises);
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const newExercise = params.get('exercise');
+      if (newExercise && !exercises.some(e => e.name === newExercise)) {
+        exercises.push({ name: newExercise, sets: [{ weight: '', reps: '' }] });
+      }
+
+      renderExercises();
+    }
+
+    function goToExercisePicker() {
+      saveState();
+      window.location.href = "{% url 'exercise_picker' %}";
+    }
+
+    function clearLocalStorage() {
+      localStorage.removeItem('workout_name');
+      localStorage.removeItem('exercises');
+    }
+
+    window.onload = loadState;
   </script>
+  <script>
+  function confirmEndWorkout(button) {
+    const url = button.getAttribute("url");
+    const workoutName = "{{ workout.name|escapejs }}";
+
+    const confirmExit = confirm(`Are you sure you want to end this ongoing workout: ${workoutName}?`);
+    if (confirmExit) {
+      window.location.href = url;
+    }
+  }
+</script>
+
+<script>
+  function confirmEndWorkout() {
+    const workoutName = "{{ workout.name|escapejs }}";  // This will be passed from your Django view
+
+    Swal.fire({
+      title: 'End Workout?',
+      text: `Are you sure you want to end this ongoing workout: ${workoutName}?`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#555',
+      confirmButtonText: 'Yes, end it',
+      cancelButtonText: 'No, stay',
+      reverseButtons: true,
+      backdrop: true,
+      allowOutsideClick: false,
+      allowEscapeKey: true
+    }).then((result) => {
+      if (result.isConfirmed) {
+        window.location.href = "{% url 'dash_board' %}";
+      }
+    });
+  }
+</script>
 </body>
+</html>
+

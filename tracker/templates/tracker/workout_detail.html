@@ -1,3 +1,4 @@
+{% load duration_filter %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -104,6 +105,7 @@
         <div class="workout-header">
             <h2>{{ workout.name }}</h2>
             <p>Date: {{ workout.created_at|date:"F d, Y · h:i A" }}</p>
+            <p><strong>Duration:</strong> {{ workout.duration | seconds_to_hms }} </p></p>
         </div>
 
         <h3 class="exercise-title">Exercises:</h3>
@@ -115,7 +117,7 @@
                     <div class="exercise-details">
                         <p><strong>Reps:</strong> {{ exercise.reps }}</p>
                         <p><strong>Weight:</strong> {{ exercise.weight }} kg</p>
-                        <p><strong>Duration:</strong> {{ exercise.duration }} </p>
+                       
                     </div>
                 </div>
             {% endfor %}

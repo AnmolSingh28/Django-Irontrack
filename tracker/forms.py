@@ -4,7 +4,7 @@ from .models import UserProfile
 class UserProfileForm(forms.ModelForm):
     class Meta:
         model = UserProfile
-        fields = ['age', 'gender', 'height', 'weight', 'nationality', 'profile_picture']
+        fields = ['user_name','age', 'gender', 'height', 'weight', 'nationality' ,'profile_picture']
 
 
 from django.contrib.auth.forms import UserCreationForm
@@ -17,9 +17,9 @@ class CustomUserCreationForm(UserCreationForm):
     height = forms.FloatField(label='Height (in cm)', required=True)
     weight = forms.FloatField(label='Weight (in kg)', required=True)
     nationality = forms.CharField(max_length=100)
-    profile_picture = forms.ImageField(required=False)
+    #profile_picture = forms.ImageField(upload_to='profile_pictures/', blank=True, null=True)
 
     class Meta:
         model = User
         fields = ['username', 'password1', 'password2', 'first_name', 'last_name', 'email',
-                  'age', 'gender', 'height', 'weight', 'nationality', 'profile_picture']
+                  'age', 'gender', 'height', 'weight', 'nationality' ]#'profile_picture']

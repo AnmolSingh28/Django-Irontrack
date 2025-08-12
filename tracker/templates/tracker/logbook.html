@@ -84,6 +84,8 @@
                 background-color: #ff453a;
                 color: white;
                 border-radius: 8px;
+                margin-left: 18rem;
+                margin-top: 20px;
                 text-decoration: none;
                 font-weight: 500;
                 box-shadow: 0 4px 12px rgba(255, 69, 58, 0.4);
@@ -102,7 +104,6 @@
                 margin-top: 50px;
             }
     
-            /* Add a container to center the content */
             .container {
                 width: 100%;
                 max-width: 800px;
@@ -119,7 +120,7 @@
     <body>
     
         <div class="container">
-            <div class="upperLogbook"><a href="{% url 'dash_board' %}" class="back-button">← Back to Dashboard</a>
+             <div class="upperLogbook">
             <h1> Iron Log  <i class="fas fa-dumbbell"> </i> </h1> 
         </div>
     
@@ -133,8 +134,9 @@
                 <p class="empty-message">No workouts yet.</p>
             </a>
             {% endfor %}
+            <a href="{% url 'dash_board' %}" class="back-button">← Back to Dashboard</a>
         </div>
-    
+   
     </body>
     </html>
     

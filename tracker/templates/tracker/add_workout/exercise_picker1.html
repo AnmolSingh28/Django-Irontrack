@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Select Exercise</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Roboto Mono', monospace;
+      background: linear-gradient(to bottom, #1a1a1a, #111);
+      color: #eee;
+    }
+
+    h1 {
+      text-align: center;
+      color: #cc3c3c;
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
+
+    .category {
+      padding: 0 30px 40px 30px;
+    }
+
+    .category h2 {
+      color: #cc3c3c;
+      font-size: 24px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 5px;
+    }
+
+    .exercises-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .exercises-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .exercises-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exercise-tile {
+      background-color: #222;
+      border: 1px solid #333;
+      border-radius: 12px;
+      overflow: visible;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+    }
+
+    .exercise-tile:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 10px rgba(204, 60, 60, 0.4);
+    }
+
+    .exercise-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #eee;
+      border-radius: 8px;
+    }
+
+    .exercise-info {
+      padding: 10px 0 15px 0;
+    }
+
+    .exercise-info h4 {
+      margin: 0;
+      color: #eee;
+      font-size: 16px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .tag {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: #333;
+      color: #ccc;
+    }
+
+    .difficulty-easy {
+      color: #7FFF7F;
+    }
+
+    .difficulty-medium {
+      color: #FFBF00;
+    }
+
+    .difficulty-hard {
+      color: #FF4C4C;
+    }
+
+    button.select-btn {
+      background-color: #cc3c3c;
+      color: #fff;
+      border: none;
+      padding: 10px 0;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      width: 100%;
+      margin-top: auto;
+    }
+
+    button.select-btn:hover {
+      background-color: #ff5555;
+    }
+  </style>
+</head>
+<body>
+  function filterExercises() {
+  const input = document.getElementById("searchInput").value.toLowerCase().trim();
+  const exerciseGroups = document.querySelectorAll(".muscle-group");
+  let foundMatch = false;
+
+  exerciseGroups.forEach(group => {
+    const exercises = group.querySelectorAll(".exercise-tile");
+    let groupHasMatch = false;
+
+    exercises.forEach(exercise => {
+      const exerciseText = exercise.textContent.toLowerCase();
+      const match = exerciseText.includes(input);
+
+      exercise.style.display = match ? "block" : "none";
+      if (match) groupHasMatch = true;
+    });
+
+    group.style.display = groupHasMatch ? "block" : "none";
+    if (groupHasMatch) foundMatch = true;
+  });
+
+  const message = document.getElementById("noResultsMessage");
+  if (input.length > 2 && !foundMatch) {
+    message.style.display = "block";
+  } else {
+    message.style.display = "none";
+  }
+}
+
+function filterExercises() {
+  const input = document.getElementById("searchInput").value.toLowerCase().trim();
+  const exerciseGroups = document.querySelectorAll(".muscle-group");
+  let foundMatch = false;
+
+  exerciseGroups.forEach(group => {
+    const exercises = group.querySelectorAll(".exercise-tile");
+    let groupHasMatch = false;
+
+    exercises.forEach(exercise => {
+      const exerciseText = exercise.textContent.toLowerCase();
+      const match = exerciseText.includes(input);
+
+      exercise.style.display = match ? "block" : "none";
+      if (match) groupHasMatch = true;
+    });
+
+    group.style.display = groupHasMatch ? "block" : "none";
+    if (groupHasMatch) foundMatch = true;
+  });
+
+  const message = document.getElementById("noResultsMessage");
+  if (input.length > 2 && !foundMatch) {
+    message.style.display = "block";
+  } else {
+    message.style.display = "none";
+  }
+}
+
+
+
+
+</body>
+</html>

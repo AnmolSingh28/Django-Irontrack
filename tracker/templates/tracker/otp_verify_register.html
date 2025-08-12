@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #00e676;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            background-color: #222;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.4);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .info {
+            font-size: 14px;
+            color: #bbb;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            border-radius: 4px;
+            background-color: #333;
+            color: #fff;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #00e676;
+        }
+
+        button {
+            background-color: #00e676;
+            color: #000;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #00c853;
+        }
+
+        .error-message {
+            color: #ff4444;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .resend-link {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .resend-link a {
+            color: #00e676;
+            text-decoration: none;
+        }
+
+        .resend-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Verify Your Email</h1>
+        
+        <div class="info">
+            We've sent a 6-digit OTP to your email address.<br>
+            Please enter it below to activate your account.
+        </div>
+
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'verify_registration_otp' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="otp">Enter OTP:</label>
+                <input type="text" id="otp" name="otp" 
+                       maxlength="6" 
+                       pattern="\d{6}" 
+                       placeholder="e.g. 123456" 
+                       required
+                       autocomplete="off"
+                       autofocus>
+            </div>
+            
+            <button type="submit">VERIFY</button>
+        </form>
+
+        <div class="resend-link">
+            Didn't receive OTP? <a href="#" id="resend-otp">Resend OTP</a>
+        </div>
+    </div>
+
+    <script>
+        // Simple resend OTP functionality
+        document.getElementById('resend-otp').addEventListener('click', function(e) {
+            e.preventDefault();
+            // You would typically make an AJAX call here to resend OTP
+            alert('OTP has been resent to your email!');
+        });
+
+        // Auto-advance input after 6 digits
+        document.getElementById('otp').addEventListener('input', function(e) {
+            if (this.value.length === 6) {
+                this.form.submit();
+            }
+        });
+    </script>
+</body>
+</html>

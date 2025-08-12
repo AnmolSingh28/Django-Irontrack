@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Not Verified!</title>
+    <meta http-equiv="refresh" content="3;url={% url 'dashboard' %}" />
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            padding: 100px;
+            background-color: #eaffea;
+        }
+        .msg {
+            padding: 20px;
+            
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        span{
+            color:red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="msg">
+        
+        <h2> <span>Something gone wrong</span>
+            Verification UnSuccessful!</h2>
+        <p>Redirecting you to the Register Page...</p>
+    </div>
+</body>
+</html>

@@ -1,74 +1,206 @@
+{% load static %}
+{% if request.user.is_authenticated %}
+{% with request.user.userprofile as user_profile %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <title>IronTrack</title>
-    <style>
-        /* Include your navbar CSS here */
-        body {
-            margin: 0;
-            background-color: #111827;
-            color: #f9fafb;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+  <meta charset="UTF-8">
+  <title>{% block title %}IronTrack{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
-        .navbar {
-            background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
-            padding: 12px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: #fff;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-        }
+  <style>
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --text-color: #f1f5f9;
+      --card-color: #1e293b;
+      --accent-color: #ef4444;
+      --nav-blur: rgba(15, 23, 42, 0.7);
+    }
 
-        .navbar-brand {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #facc15;
-        }
+    [data-theme="light"] {
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --card-color: #ffffff;
+      --accent-color: #ef4444;
+      --nav-blur: rgba(255, 255, 255, 0.7);
+    }
 
-        .navbar-links {
-            list-style: none;
-            display: flex;
-            gap: 24px;
-        }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      padding-top: 5rem;
+    }
 
-        .navbar-links li a {
-            text-decoration: none;
-            color: #ffffff;
-            font-size: 1rem;
-            padding: 6px 10px;
-            border-radius: 5px;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
+    .card {
+      background-color: var(--card-color);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
 
-        .navbar-links li a:hover {
-            background-color: #facc15;
-            color: #1f2937;
-        }
+    .btn-accent {
+      background-color: var(--accent-color);
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+    }
 
-        .container {
-            padding: 2rem;
-        }
-    </style>
+    .btn-accent:hover {
+      background-color: #dc2626;
+    }
+    .dropdown-user {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 1rem;
+}
+
+.user-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  vertical-align: middle;
+  border: 2px solid #ff4c4c;
+}
+
+.arrow-down {
+  font-size: 14px;
+  color: #fff;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: #1e1e2f;
+  min-width: 140px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+  z-index: 100;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dropdown-content a {
+  color: #f5f5f5;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background 0.3s;
+}
+
+.dropdown-content a:hover {
+  background-color: #ff4c4c;
+  color: white;
+}
+  </style>
 </head>
+
 <body>
+<nav class="fixed top-4 left-4 right-4 z-50 
+            bg-white/10 backdrop-blur-md 
+            shadow-xl border border-white/20 
+            rounded-xl px-6 py-3 
+            flex justify-between items-center 
+            transition-all duration-300">
 
-<nav class="navbar">
-    <div class="navbar-brand">IronTrack 🏋️</div>
-    <ul class="navbar-links">
-        <li><a href="{% url 'dash_board' %}">Dashboard</a></li>
-        <li><a href="{% url 'add_workout' %}">Add Workout</a></li>
-        <li><a href="{% url 'logbook' %}">Logbook</a></li>
-    </ul>
-</nav>
+  <div class="text-2xl font-extrabold tracking-wide">
+    <a href="{% url 'dash_board' %}" 
+       class="bg-clip-text text-transparent bg-gradient-to-r from-red-500 to-pink-400 
+              hover:from-pink-500 hover:to-red-400 
+              transition-all duration-300 ease-in-out">
+      IronTrack 🏋️
+    </a>
+  </div>
 
-<div class="container">
-    {% block content %}
+  <ul class="flex space-x-6 font-medium text-white text-base">
+    <li>
+      <a href="{% url 'add_workout' %}" 
+         class="hover:text-red-400 hover:scale-105 transition-all duration-300">
+         Start Workout
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'logbook' %}" 
+         class="hover:text-red-400 hover:scale-105 transition-all duration-300">
+         Logbook
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'user_dashboard' %}" 
+         class="hover:text-red-400 hover:scale-105 transition-all duration-300">
+         Progress
+      </a>
+    </li>
  
-    {% endblock %}
+    <li>
+      <a href="{% url 'profile' %}" 
+         class="hover:text-red-400 hover:scale-105 transition-all duration-300">
+         Profile
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'logout' %}" 
+         class="hover:text-red-400 hover:scale-105 transition-all duration-300">
+         Logout
+      </a>
+    </li>
+       <li>
+      <div class="dropdown-user">
+  <a href="{% url 'profile' %}">
+  <img src="{% if user_profile.profile_picture %}{{ user_profile.profile_picture.url }}{% else %}{% static 'images/dumbellpic.png' %}{% endif %}"
+       class="w-10 h-10 rounded-full object-cover border-2 border-red-500" />
+</a>
+  
+  <div class="dropdown-content" id="dropdownMenu">
+    {% if user.userprofile.profile_picture and user.userprofile.profile_picture.name %}
+  <img src="{{ user.userprofile.profile_picture.url }}" class="w-8 h-8 rounded-full object-cover">
+{% else %}
+  <img src="{% static 'images/dumbellpic.png' %}" class="w-8 h-8 rounded-full object-cover">
+{% endif %}
+   <!-- <a href="{% url 'profile' %}"> {% if user_profile.profile_picture %}
+    <img src="{{ user_profile.profile_picture.url }}" alt="User"
+         class="w-10 h-10 rounded-full object-cover border-2 border-red-500">
+{% else %}
+    <img src="{% static 'images/profile_placeholder.png' %}" alt="User"
+         class="w-10 h-10 rounded-full object-cover border-2 border-red-500">
+{% endif %}Profile</a>-->
+  </div>
 </div>
+    </li>
+  </ul>
+</nav>
+  {% endwith %}
+{% endif %}
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    {% block content %}{% endblock %}
+  </main>
 
+  <footer class="text-center text-xs text-gray-500 mt-8 pb-6">
+    © 2025 IronTrack — Train Hard, Track Smart
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    window.onload = () => {
+      const saved = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    };
+  </script>
 </body>
 </html>
